@@ -2,6 +2,10 @@
 
 **See everything your AI can reach, and what's risky about it, in one scan.**
 
+![brain-scan maps a Claude Code project from CLAUDE.md out, and its report points to the exact line to fix](images/cover.png)
+
+**[Get brain-scan for $20](https://buy.polar.sh/polar_cl_3xTdZvD0Sg6Vy7qAUyKDKYOPVaDR1ChwJtfh744WHKS)**
+
 brain-scan is a skill for AI coding assistants such as Claude Code. Point it at a project folder and
 it maps every skill, agent and connection in it, colors each one by how much damage it could do, and
 writes a short report of what to fix, worst first.
@@ -58,6 +62,29 @@ Two files, in a `brain-scan` folder inside your project:
   - **One page per skill or agent:** everything it uses, in order, with the line number in its file.
 - **A report** (`findings.html`): each problem with why it matters, where it is, and how to fix it.
 
+### See it on an example project
+
+These are real brain-scan results for a made-up online shop with a few skills, an agent, a nightly
+job and connections to Gmail and Google Sheets.
+
+**The Map:** everything branching from CLAUDE.md. Red tags mark what sends or spends; gray tags mark
+what makes it risky.
+
+![The Map: CLAUDE.md, its connected apps, and every agent, workflow and skill with the tools and files each one uses](images/example-map.png)
+
+**The Data map:** where the data lives, what's in it, and which skill or agent reaches it.
+
+![The Data map: Gmail, Google Sheets, the web and local files, what each holds, and which skill touches it](images/example-data-map.png)
+
+**The Access tab:** every outside service and which skill can touch it, plus keys, automatic runs and
+undo safety.
+
+![The Access tab: services by skill, colored by what each can do](images/example-access.png)
+
+**The report:** what to fix, worst first, with the file and line for each problem.
+
+![The findings report: risk counts, the vitals check, and findings with the exact file and line](images/example-findings.png)
+
 ## How to read the map
 
 - **Color means how much damage something can do.** Green only looks. Amber changes things. Red sends,
@@ -90,7 +117,7 @@ brain-scan is **$20, one time**. Buying it gets you:
 You'll need a free GitHub account to accept the invite. Then copy the `brain-scan` folder into
 `.claude/skills/` in your project, or in your home folder to use it everywhere.
 
-**Buy link coming soon.**
+**[Buy brain-scan for $20](https://buy.polar.sh/polar_cl_3xTdZvD0Sg6Vy7qAUyKDKYOPVaDR1ChwJtfh744WHKS)**
 
 ## Run it
 
