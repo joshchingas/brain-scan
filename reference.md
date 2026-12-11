@@ -132,9 +132,15 @@ doesn't use.
   marketplace install, or the user tells you so. Tag them `not yours`. Ask if you're unsure.
 
 ### Plugins
-A plugin is a package of skills, agents, commands, MCP servers and hooks that install, switch on or
-off, and update together. Claude never calls the plugin: it uses each part directly, so each part is
-listed and drawn like any other, with a `plugin` saying where it came from (Josh, 2026-12-10).
+Read every plugin the project brings or switches on, in any format, not only Claude Code's (Josh,
+2026-12-10). Plugins come in two kinds. Work out which kind each one is; ask when you can't tell.
+
+**Kind 1: plugins that add AI parts.** A package of skills, agents, commands, MCP servers and hooks
+that install, switch on or off, and update together. The AI never calls the plugin: it uses each part
+directly, so each part is listed and drawn like any other, with a `plugin` saying where it came from.
+Claude Code's format is below. Any other tool's plugin works the same way: a folder whose manifest
+lists skills, agents, commands, connections or hooks for the AI. Find its parts from that manifest and
+mark them the same way.
 - **Which plugins:** only the ones this project brings or switches on.
   - Plugin folders inside the project: any folder with `.claude-plugin/plugin.json`, and the plugins a
     `.claude-plugin/marketplace.json` lists (its `source` is the plugin's folder).
@@ -156,6 +162,23 @@ listed and drawn like any other, with a `plugin` saying where it came from (Josh
   plugin's folder. A plugin someone else wrote also gets `not yours` on its parts.
 - A file in the plugin store sits outside the project: give its full path in `file`. The scripts
   accept that only on an entry that has a `plugin`.
+
+**Kind 2: an app's own plugins** (Josh, 2026-12-10, CowAgent's chat plugins). Code that plugs into the
+app itself, not into the AI: a `plugins/`, `extensions/` or `addons/` folder the app loads through a
+plugin manager, a register call or a manifest per plugin. They add no skills or agents for the AI, so
+they stay off the Map.
+- **Read** each one's registration or manifest, README and config template, and only as much of its
+  code as it takes to answer three questions: what it listens to (every incoming message, a command, a
+  schedule, an event), what it can reach (outside services, files, installs, settings, keys), and who
+  can set it off (anyone who can message the app, an admin with a password, only the owner). Leave the
+  rest of the app's code alone.
+- **List** each as one `automatic_runs` entry: `what` is "Chat plugin: banwords" (or whatever kind of
+  plugin the app calls it), `level` is the highest it can reach, `note` says what it listens to, what
+  it does, who can set it off and whether it's on by default, and `file`/`line` point at its
+  registration. Count them in the vitals' "Automatic runs" line.
+- **Places to install more from** (a list of plugin sources, an install command, a marketplace) go in
+  `not_yours`. An install command anyone in a chat can run is a finding.
+- Kind 2 plugins get no plugin tag: the tag marks parts on the Map, and these have none.
 
 ## 3. Gray tags
 
@@ -289,7 +312,9 @@ Field notes:
   - **outside service**: needs a `level` and a `service`: what the service is, in a few plain words,
     from what the code shows ("Gmail", "OpenAI API", "Zylos supervisor (on this computer)"), or
     `"unknown"` when the code doesn't say. The skill's page shows it in the row's text:
-    "outside service: Gmail · Step 3: Send · line 31" (Josh, 2026-12-10). Shows on the Access tab and
+    "outside service: Gmail · Step 3: Send · line 31" (Josh, 2026-12-10). That text never wraps, so keep
+    the name to about 80 characters at most: name the main services and drop the extras ("OpenAI,
+    Gemini, MiniMax and other image APIs, whichever key is set"). Shows on the Access tab and
     reference pages, not as a box on the map.
   Add `"hide_on_map": true` to keep any item off the map.
   Add `"writes": true` when the skill creates or writes that file (an asset or data file it saves),

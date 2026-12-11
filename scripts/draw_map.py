@@ -1471,8 +1471,11 @@ def draw_reference_page(mx, scan, s, pid, pages, project, drawio_path, left_over
             # Josh, 2026-12-10: say what the service is ("unknown" when the code doesn't say)
             kind = f"outside service: {u['service'] or 'unknown'}"
         cap = f"{kind} · {u.get('heading') or 'Intro'} · line {line}"
-        cid = pg.text(esc(cap), 415, y, max(540, len(cap) * 4.9 + 20), 30, color=MUTED)
-        tx = 415 + len(cap) * 4.9 + 10
+        # Josh, 2026-12-10: a row's caption never wraps. It stays on one line and the page widens to fit.
+        cap_w = len(cap) * 5.6 + 20
+        cid = pg.add(esc(cap), text_style(color=MUTED).replace("whiteSpace=wrap", "whiteSpace=nowrap"),
+                     415, y, max(540, cap_w), 30, kind="text")
+        tx = 415 + cap_w
         for t in [t for t in GRAY_TAGS if t in u.get("tags", [])]:
             pg.gray_tag(t, tx, y + (30 - TAG_H) / 2, cid)
             tx += tag_w(t) + 8

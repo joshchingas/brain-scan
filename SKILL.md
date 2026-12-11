@@ -72,8 +72,9 @@ Work through the checks in reference.md section 2, in this order:
 1. Skills, agents, commands and workflows: read each file top to bottom and list what it uses, with
    the heading and line number of each first mention (confirm line numbers with `grep -n`). Note which
    ones run which, and for each skill something else runs, whether the user can also start it
-   (`user_can_start`, reference.md section 2). Include the parts of every plugin the project brings
-   or switches on, and give each one its `plugin` (reference.md section 2, Plugins).
+   (`user_can_start`, reference.md section 2). Read every plugin the project brings
+   or switches on, in any format (reference.md section 2, Plugins): a plugin that adds AI parts gets
+   each part listed with its `plugin`; an app's own plugin is listed as an automatic run.
 2. The scripts those skills run: read them to set each outside service's level from what the code does.
 3. Connected apps, what skips approval, automatic runs.
 4. Outside content, keys and passwords, undo safety, skills that start themselves, skills that aren't
