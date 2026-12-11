@@ -1,0 +1,374 @@
+<mxfile host="brain-scan">
+  <diagram id="arrow-key" name="Arrow key">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="note" parent="1" vertex="1" value="Arrow answer key: Josh's drawing of 2026-12-08. Arrow ids name their type (A to G in map-layout.md). The brain-scan Map must draw every arrow like these." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;fontColor=#475569;">
+          <mxGeometry x="40" y="0" width="700" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="C-skill-left" parent="1" edge="1" source="agent-left" target="skill-left" style="edgeStyle=none;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="agent-left" parent="1" vertex="1" value="agent" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#FFF176;strokeColor=#F9A825;fontStyle=5;fontSize=12;">
+          <mxGeometry x="330" y="300" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="A-agent-left" parent="1" edge="1" source="claude" target="agent-left" style="edgeStyle=none;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="410" y="210" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="B-app" parent="1" edge="1" source="claude" target="app" style="edgeStyle=none;html=1;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="410" y="190" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="D-skill-left" parent="1" edge="1" source="claude" target="skill-left" style="edgeStyle=none;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="280" y="210" />
+              <mxPoint x="280" y="415" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="A-workflow" parent="1" edge="1" source="claude" target="workflow" style="edgeStyle=none;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="120" y="210" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="D-skill-right" parent="1" edge="1" source="claude" target="skill-right" style="edgeStyle=none;html=1;exitX=1;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="690" y="530" />
+              <mxPoint x="750" y="530" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="A-skill-parent" parent="1" edge="1" source="claude" target="skill-parent" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1200" y="210" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="D-skill-child" parent="1" edge="1" source="claude" target="skill-child" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1100" y="210" />
+              <mxPoint x="1100" y="415" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="claude" parent="1" vertex="1" value="CLAUDE.md" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5E6C8;strokeColor=#8B7355;fontStyle=1;fontSize=14;verticalAlign=middle;">
+          <mxGeometry x="510" y="170" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="C-skill-right" parent="1" edge="1" source="agent-right" target="skill-right" style="edgeStyle=none;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="agent-right" parent="1" vertex="1" value="agent" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#FFF176;strokeColor=#F9A825;fontStyle=5;fontSize=12;">
+          <mxGeometry x="710" y="300" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="A-agent-right" parent="1" edge="1" source="claude" target="agent-right" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="790" y="210" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="app" parent="1" vertex="1" value="connected app" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#66B2FF;strokeColor=#0066CC;fontStyle=5;fontSize=12;">
+          <mxGeometry x="330" y="50" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="skill-left" parent="1" vertex="1" value="skill" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#67C6C0;strokeColor=#4A9E9E;fontStyle=5;fontSize=12;">
+          <mxGeometry x="330" y="390" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="E-tool-left-3" parent="1" edge="1" source="skill-left" target="tool-left-3" style="endArrow=classic;html=1;rounded=0;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="530" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E-asset-left-1" parent="1" edge="1" source="skill-left" target="asset-left-1" style="endArrow=classic;html=1;rounded=0;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="560" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E-tool-left-2" parent="1" edge="1" source="skill-left" target="tool-left-2" style="endArrow=classic;html=1;rounded=0;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E-tool-left-1" parent="1" edge="1" source="skill-left" target="tool-left-1" style="endArrow=classic;html=1;rounded=0;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="470" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tool-left-1" parent="1" vertex="1" value="tool" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#FF7043;strokeColor=#E64A19;fontColor=#FFFFFF;fontSize=10;">
+          <mxGeometry x="470" y="460" width="140" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="tool-left-2" parent="1" vertex="1" value="tool" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#FF7043;strokeColor=#E64A19;fontColor=#FFFFFF;fontSize=10;">
+          <mxGeometry x="470" y="490" width="150" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="tool-left-3" parent="1" vertex="1" value="tool" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#FF7043;strokeColor=#E64A19;fontColor=#FFFFFF;fontSize=10;">
+          <mxGeometry x="470" y="520" width="100" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="asset-left-1" parent="1" vertex="1" value="asset" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#CE93D8;strokeColor=#7B1FA2;fontSize=10;">
+          <mxGeometry x="470" y="550" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="asset-right-1" parent="1" vertex="1" value="asset" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#CE93D8;strokeColor=#7B1FA2;fontSize=10;">
+          <mxGeometry x="850" y="460" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="tool-right-3" parent="1" vertex="1" value="tool" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#FF7043;strokeColor=#E64A19;fontColor=#FFFFFF;fontSize=10;">
+          <mxGeometry x="850" y="430" width="100" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="tool-right-2" parent="1" vertex="1" value="tool" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#FF7043;strokeColor=#E64A19;fontColor=#FFFFFF;fontSize=10;">
+          <mxGeometry x="850" y="400" width="150" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="tool-right-1" parent="1" vertex="1" value="tool" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#FF7043;strokeColor=#E64A19;fontColor=#FFFFFF;fontSize=10;">
+          <mxGeometry x="850" y="370" width="140" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="E-tool-right-1" parent="1" edge="1" source="agent-right" target="tool-right-1" style="endArrow=classic;html=1;rounded=0;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="830" y="380" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E-tool-right-2" parent="1" edge="1" source="agent-right" target="tool-right-2" style="endArrow=classic;html=1;rounded=0;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="830" y="410" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E-tool-right-3" parent="1" edge="1" source="agent-right" target="tool-right-3" style="endArrow=classic;html=1;rounded=0;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="830" y="440" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E-asset-right-1" parent="1" edge="1" source="agent-right" target="asset-right-1" style="endArrow=classic;html=1;rounded=0;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="830" y="470" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F-shared-tool" parent="1" edge="1" source="skill-right" target="tool-left-2" style="edgeStyle=none;html=1;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="830" y="500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="skill-right" parent="1" vertex="1" value="skill" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#67C6C0;strokeColor=#4A9E9E;fontStyle=5;fontSize=12;">
+          <mxGeometry x="710" y="610" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="workflow" parent="1" vertex="1" value="workflow" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#FF6666;strokeColor=#CC0000;fontStyle=5;fontSize=12;">
+          <mxGeometry x="40" y="300" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="C-skill-child" parent="1" edge="1" source="skill-parent" target="skill-child" style="edgeStyle=none;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="skill-parent" parent="1" vertex="1" value="parent skill" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#67C6C0;strokeColor=#4A9E9E;fontStyle=5;fontSize=12;">
+          <mxGeometry x="1120" y="300" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="skill-child" parent="1" vertex="1" value="child skill" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#67C6C0;strokeColor=#4A9E9E;fontStyle=5;fontSize=12;">
+          <mxGeometry x="1120" y="390" width="160" height="50" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="arrow-key-g" name="G: way up blocked">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="note" parent="1" vertex="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;fontColor=#475569;" value="Arrow G (Josh approved it on another project's map, 2026-12-08): skill-d uses tool-shared, which is drawn under skill-a, and arrow F's way up is blocked by skill-c and its tools. Also shows arrow D leaving CLAUDE.md's bottom corner into a pill's side. Drawn by the code, then kept here so any change to it shows up in the test.">
+          <mxGeometry x="40" y="0" width="900" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="claude" parent="1" vertex="1" value="CLAUDE.md" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5E6C8;strokeColor=#8B7355;fontColor=#0F172A;fontStyle=1;fontSize=14;verticalAlign=middle;">
+          <mxGeometry x="240" y="60" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="skill-a" parent="1" vertex="1" value="skill-a" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#67C6C0;strokeColor=#4A9E9E;fontColor=#0F172A;fontStyle=5;fontSize=12;">
+          <mxGeometry x="60" y="190" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="skill-b" parent="1" vertex="1" value="skill-b" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#67C6C0;strokeColor=#4A9E9E;fontColor=#0F172A;fontStyle=5;fontSize=12;">
+          <mxGeometry x="440" y="190" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="skill-c" parent="1" vertex="1" value="skill-c" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#67C6C0;strokeColor=#4A9E9E;fontColor=#0F172A;fontStyle=5;fontSize=12;">
+          <mxGeometry x="440" y="280" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="skill-d" parent="1" vertex="1" value="skill-d" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#67C6C0;strokeColor=#4A9E9E;fontColor=#0F172A;fontStyle=5;fontSize=12;">
+          <mxGeometry x="440" y="440" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="tool-shared" parent="1" vertex="1" value="tool-shared" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#FF7043;strokeColor=#E64A19;fontColor=#FFFFFF;fontStyle=0;fontSize=10;">
+          <mxGeometry x="200" y="260" width="110" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="tool-c-1" parent="1" vertex="1" value="tool-c-1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#FF7043;strokeColor=#E64A19;fontColor=#FFFFFF;fontStyle=0;fontSize=10;">
+          <mxGeometry x="580" y="350" width="110" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="tool-c-2" parent="1" vertex="1" value="tool-c-2" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#FF7043;strokeColor=#E64A19;fontColor=#FFFFFF;fontStyle=0;fontSize=10;">
+          <mxGeometry x="580" y="380" width="110" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="A-claude-to-skill-a" parent="1" edge="1" source="claude" target="skill-a" style="edgeStyle=none;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="140" y="100" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="A-claude-to-skill-b" parent="1" edge="1" source="claude" target="skill-b" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="100" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="C-skill-b-to-skill-c" parent="1" edge="1" source="skill-b" target="skill-c" style="edgeStyle=none;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="C-skill-c-to-skill-d" parent="1" edge="1" source="skill-c" target="skill-d" style="edgeStyle=none;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="D-claude-to-skill-c" parent="1" edge="1" source="claude" target="skill-c" style="edgeStyle=none;html=1;exitX=1;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="420" y="305" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="D-claude-to-skill-d" parent="1" edge="1" source="claude" target="skill-d" style="edgeStyle=none;html=1;exitX=1;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="420" y="465" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E-skill-a-to-tool-shared" parent="1" edge="1" source="skill-a" target="tool-shared" style="endArrow=classic;html=1;rounded=0;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="180" y="270" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E-skill-c-to-tool-c-1" parent="1" edge="1" source="skill-c" target="tool-c-1" style="endArrow=classic;html=1;rounded=0;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="560" y="360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E-skill-c-to-tool-c-2" parent="1" edge="1" source="skill-c" target="tool-c-2" style="endArrow=classic;html=1;rounded=0;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="560" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="G-skill-d-to-tool-shared" parent="1" edge="1" source="skill-d" target="tool-shared" style="edgeStyle=none;html=1;exitX=0;exitY=0.8;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="330" y="480" />
+              <mxPoint x="330" y="270" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="arrow-key-g-down" name="G: going down">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="500" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="note" parent="1" vertex="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;fontColor=#475569;" value="Going down to a tool under the next skill (the brain map case: client-data-map uses tools/build_client_map.py, drawn under the-brain-diagram). Josh approved arrow G here on 2026-12-08; on 2026-12-10 he chose the one-turn L instead (arrow F, Zylos lessons): out of user-skill&#39;s bottom center, down to tool-shared&#39;s row, straight into its right end. Kept here so any change shows up in the test.">
+          <mxGeometry x="40" y="0" width="1000" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="claude" parent="1" vertex="1" value="CLAUDE.md" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5E6C8;strokeColor=#8B7355;fontColor=#0F172A;fontStyle=1;fontSize=14;verticalAlign=middle;">
+          <mxGeometry x="468" y="70" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="left-skill-1" parent="1" vertex="1" value="left-skill-1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#67C6C0;strokeColor=#4A9E9E;fontColor=#0F172A;fontStyle=5;fontSize=12;">
+          <mxGeometry x="288" y="200" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="owner-skill" parent="1" vertex="1" value="owner-skill" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#67C6C0;strokeColor=#4A9E9E;fontColor=#0F172A;fontStyle=5;fontSize=12;">
+          <mxGeometry x="668" y="200" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="left-skill-2" parent="1" vertex="1" value="left-skill-2" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#67C6C0;strokeColor=#4A9E9E;fontColor=#0F172A;fontStyle=5;fontSize=12;">
+          <mxGeometry x="60" y="200" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="user-skill" parent="1" vertex="1" value="user-skill" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#67C6C0;strokeColor=#4A9E9E;fontColor=#0F172A;fontStyle=5;fontSize=12;">
+          <mxGeometry x="986" y="200" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="tool-shared" parent="1" vertex="1" value="tool-shared" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#FF7043;strokeColor=#E64A19;fontColor=#FFFFFF;fontStyle=0;fontSize=10;">
+          <mxGeometry x="808" y="270" width="110" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="tool-own" parent="1" vertex="1" value="tool-own" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#FF7043;strokeColor=#E64A19;fontColor=#FFFFFF;fontStyle=0;fontSize=10;">
+          <mxGeometry x="808" y="300" width="110" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="A-claude-to-left-skill-1" parent="1" edge="1" source="claude" target="left-skill-1" style="edgeStyle=none;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="368" y="110" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="A-claude-to-owner-skill" parent="1" edge="1" source="claude" target="owner-skill" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="748" y="110" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="A-claude-to-left-skill-2" parent="1" edge="1" source="claude" target="left-skill-2" style="edgeStyle=none;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="140" y="110" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="A-claude-to-user-skill" parent="1" edge="1" source="claude" target="user-skill" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1066" y="110" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E-owner-skill-to-tool-shared" parent="1" edge="1" source="owner-skill" target="tool-shared" style="endArrow=classic;html=1;rounded=0;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="788" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E-owner-skill-to-tool-own" parent="1" edge="1" source="owner-skill" target="tool-own" style="endArrow=classic;html=1;rounded=0;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="788" y="310" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F-user-skill-to-tool-shared" parent="1" edge="1" source="user-skill" target="tool-shared" style="edgeStyle=none;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1066" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

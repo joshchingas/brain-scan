@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brain scan: $project</title>
+<style>
+  :root {
+    --ink: #0F172A; --muted: #475569; --line: #E2E8F0; --page: #F8FAFC; --card: #FFFFFF;
+    --high: #B71C1C; --high-bg: #FDECEA; --medium: #7A4B00; --medium-bg: #FFF4D6;
+    --low: #334155; --low-bg: #F1F5F9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--page); color: var(--ink);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 780px; margin: 0 auto; padding: 48px 24px 64px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 6px; }
+  h2 { font-size: 20px; margin: 44px 0 14px; }
+  h3 { font-size: 17px; margin: 0; line-height: 1.4; }
+  p { margin: 0 0 12px; }
+  .meta { color: var(--muted); margin: 0; }
+  code { font: 14px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; background: var(--low-bg);
+         padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+
+  .glance { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-top: 28px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .stat b { display: block; font-size: 28px; line-height: 1.1; }
+  .stat span { color: var(--muted); font-size: 14px; }
+  .stat.high b { color: var(--high); } .stat.medium b { color: var(--medium); }
+
+  .vitals { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 6px 20px; margin: 0; list-style: none; }
+  .vitals li { padding: 12px 0; border-top: 1px solid var(--line); }
+  .vitals li:first-child { border-top: 0; }
+  .vitals .where { color: var(--muted); font-size: 14px; display: block; margin-top: 2px; }
+
+  .finding { background: var(--card); border: 1px solid var(--line); border-left-width: 5px; border-radius: 10px;
+             padding: 18px 20px; margin-bottom: 14px; break-inside: avoid; }
+  .finding.high { border-left-color: var(--high); } .finding.medium { border-left-color: #F9A825; }
+  .finding.low { border-left-color: #94A3B8; }
+  .head { display: flex; gap: 12px; align-items: baseline; margin-bottom: 10px; }
+  .badge { flex: none; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+           padding: 3px 9px; border-radius: 999px; }
+  .badge.high { color: var(--high); background: var(--high-bg); }
+  .badge.medium { color: var(--medium); background: var(--medium-bg); }
+  .badge.low { color: var(--low); background: var(--low-bg); }
+  .label { font-weight: 600; }
+  .finding ul { margin: 4px 0 12px; padding-left: 20px; }
+  .fix { background: var(--page); border-radius: 8px; padding: 10px 14px; margin: 0; }
+
+  .note { color: var(--muted); font-size: 15px; }
+  footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+
+  @media print {
+    body { background: #fff; }
+    main { padding: 0; max-width: none; }
+    .stat, .vitals, .finding { border-color: #CBD5E1; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Brain scan: $project</h1>
+    <p class="meta">Scanned $scanned · <code>$folder</code></p>
+  </header>
+
+  <section class="glance" aria-label="At a glance">
+    <div class="stat high"><b>$n_high</b><span>high risk</span></div>
+    <div class="stat medium"><b>$n_medium</b><span>medium risk</span></div>
+    <div class="stat"><b>$n_low</b><span>low risk</span></div>
+    <div class="stat"><b>$n_skills</b><span>skills and agents</span></div>
+    <div class="stat"><b>$n_apps</b><span>connected apps</span></div>
+  </section>
+
+  <h2>Vitals check</h2>
+  <ul class="vitals">
+$vitals
+  </ul>
+
+  <h2>Findings, worst first</h2>
+$findings
+
+  <h2>Open the map</h2>
+  <p>The map is <code>brain-scan/brain-scan.drawio</code>, next to this report. It shows every skill and agent,
+     what each one can reach, and where your data lives. Open it with any of these, all free:</p>
+  <ul>
+    <li><b>Any web browser:</b> go to app.diagrams.net and choose <i>Open Existing Diagram</i>. No account needed.</li>
+    <li><b>The draw.io desktop app</b> for Windows, Mac or Linux.</li>
+    <li><b>VS Code</b> with the Draw.io Integration extension. With its Code Link setting on, double-clicking a row
+        on a skill's page opens the file at that line.</li>
+  </ul>
+  <p class="note">Every row on a skill's page also shows its line number, so you can find it in any editor.</p>
+
+  <footer>
+    Made by brain-scan. It only read this project's files: it changed nothing outside the <code>brain-scan</code>
+    folder, connected to nothing and never copied a password or key. Each scan replaces the last one.
+  </footer>
+</main>
+</body>
+</html>

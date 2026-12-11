@@ -2,9 +2,9 @@
 
 **See everything your AI can reach, and what's risky about it, in one scan.**
 
-![brain-scan maps a Claude Code project from CLAUDE.md out, and its report points to the exact line to fix](images/cover.png)
+![brain-scan maps a Claude Code project from CLAUDE.md out, and its report points to the exact line to fix](https://raw.githubusercontent.com/joshchingas/brain-scan/main/images/cover.png)
 
-**[Get brain-scan for $20](https://buy.polar.sh/polar_cl_3xTdZvD0Sg6Vy7qAUyKDKYOPVaDR1ChwJtfh744WHKS)**
+**Free and open source (MIT). [Install it](#install) in a minute.**
 
 brain-scan is a skill for AI coding assistants such as Claude Code. Point it at a project folder and
 it maps every skill, agent and connection in it, colors each one by how much damage it could do, and
@@ -56,9 +56,10 @@ Two files, in a `brain-scan` folder inside your project:
 - **A map** (`brain-scan.drawio`) with these tabs:
   - **Map:** CLAUDE.md, the apps it connects to, and every agent, workflow and skill, with the
     scripts and files each one runs or makes. Ends with a **Vitals check**:
-    undo safety, keys and passwords, what runs without asking, and what runs on its own.
+    undo safety, keys and passwords, what skips approval, and what runs on its own.
   - **Access:** each outside service (email, sheets, websites, paid APIs) and which skill can touch it.
   - **Data map:** where your data lives, what's stored there, and what reaches it.
+  - **CLAUDE.md:** what your project does, in the simplest terms. Click CLAUDE.md on the Map.
   - **One page per skill or agent:** everything it uses, in order, with the line number in its file.
 - **A report** (`findings.html`): each problem with why it matters, where it is, and how to fix it.
 
@@ -70,20 +71,20 @@ job and connections to Gmail and Google Sheets.
 **The Map:** everything branching from CLAUDE.md. Red tags mark what sends or spends; gray tags mark
 what makes it risky.
 
-![The Map: CLAUDE.md, its connected apps, and every agent, workflow and skill with the tools and files each one uses](images/example-map.png)
+![The Map: CLAUDE.md, its connected apps, and every agent, workflow and skill with the tools and files each one uses](https://raw.githubusercontent.com/joshchingas/brain-scan/main/images/example-map.png)
 
 **The Data map:** where the data lives, what's in it, and which skill or agent reaches it.
 
-![The Data map: Gmail, Google Sheets, the web and local files, what each holds, and which skill touches it](images/example-data-map.png)
+![The Data map: Gmail, Google Sheets, the web and local files, what each holds, and which skill touches it](https://raw.githubusercontent.com/joshchingas/brain-scan/main/images/example-data-map.png)
 
 **The Access tab:** every outside service and which skill can touch it, plus keys, automatic runs and
 undo safety.
 
-![The Access tab: services by skill, colored by what each can do](images/example-access.png)
+![The Access tab: services by skill, colored by what each can do](https://raw.githubusercontent.com/joshchingas/brain-scan/main/images/example-access.png)
 
 **The report:** what to fix, worst first, with the file and line for each problem.
 
-![The findings report: risk counts, the vitals check, and findings with the exact file and line](images/example-findings.png)
+![The findings report: risk counts, the vitals check, and findings with the exact file and line](https://raw.githubusercontent.com/joshchingas/brain-scan/main/images/example-findings.png)
 
 ## How to read the map
 
@@ -91,10 +92,12 @@ undo safety.
   publishes or spends money.
 - **Gray tags name what can make it risky:**
   - **reads outside content:** text from strangers can reach the AI (web pages, emails, uploads)
-  - **runs without asking:** allowed in settings, with no approval step
+  - **skips approval:** the settings let it run with no approval step
   - **starts itself:** the AI can start it on its own
   - **runs unattended:** runs on a schedule or a trigger, with nobody watching
   - **not yours:** someone else wrote it
+- **A plugin tag** ("inbrowse plugin") shows that a skill, agent or app came from a plugin your
+  project brings or switches on. Its parts install, switch off and update together.
 
 ## What you need
 
@@ -107,17 +110,18 @@ undo safety.
   - VS Code with the Draw.io Integration extension. With its Code Link setting on, double-clicking a
     row opens the file at that line.
 
-## Get brain-scan
+## Install
 
-brain-scan is **$20, one time**. Buying it gets you:
+brain-scan is free. Pick one:
 
-- an invite to the private GitHub repo with the skill and a ready-to-install zip
-- every update after that, in the same repo
+- **Download:** get `brain-scan_v2.zip` from the [Releases page](https://github.com/joshchingas/brain-scan/releases),
+  unzip it, and copy the whole `brain-scan` folder into `.claude/skills/`.
+- **Clone:** from your project folder, run
+  `git clone https://github.com/joshchingas/brain-scan.git .claude/skills/brain-scan`.
+  Run `git pull` in that folder later to update.
 
-You'll need a free GitHub account to accept the invite. Then copy the `brain-scan` folder into
-`.claude/skills/` in your project, or in your home folder to use it everywhere.
-
-**[Buy brain-scan for $20](https://buy.polar.sh/polar_cl_3xTdZvD0Sg6Vy7qAUyKDKYOPVaDR1ChwJtfh744WHKS)**
+Put it in `.claude/skills/` inside a project to use it there only, or in your home folder's
+`.claude/skills/` to use it in every project.
 
 ## Run it
 
@@ -145,5 +149,4 @@ every one.
 
 ---
 
-Built by Josh Chingas. © 2026 Josh Chingas. All rights reserved. This repo describes brain-scan; the
-skill itself is sold separately.
+Built by Josh Chingas. Free and open source under the [MIT License](LICENSE).
