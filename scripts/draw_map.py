@@ -663,7 +663,7 @@ def arrow_x(src, tgt, why):
 
 
 # Routes Josh taught on the website-builder map (2026-12-08, screenshots 12 to 27 in ../map-examples,
-# his finished map is outputs/brain-scan/lessons/website-builder/brain-scan_josh-edit_v9.drawio):
+# his finished map is data/brain-scan-lessons/website-builder/brain-scan_josh-edit_v9.drawio):
 # - Never through a pill, never closer than 7px to another line or a pill (the code aims for 20px).
 # - The answer key's shape first. When it isn't clean: the straightest clean route, fewest turns first.
 #   For a call: straight across, then a short U 40px under both pills, then under the whole Map, 40px

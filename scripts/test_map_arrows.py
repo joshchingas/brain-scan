@@ -101,7 +101,7 @@ PAGES = {"Arrow key": made_up_scan, "G: way up blocked": made_up_scan_g, "G: goi
 # leaves, where it enters, which way each bend turns. The exceptions are listed with the reason. These
 # folders stay out of the client download, so a missing one is skipped.
 LESSON_MAPS = {
-    "website-builder": {   # 2026-12-08, his v9: outputs/brain-scan/lessons/website-builder/
+    "website-builder": {   # 2026-12-08, his v9: data/brain-scan-lessons/website-builder/
         ("build-website workflow", "assets/asset-report.json"):
             "leaves at 0.8 of its side, Josh's rule for G ('just go with .8'); he drew it at 0.5",
         ("enhance-website workflow", "analyze-assets"):
@@ -109,13 +109,13 @@ LESSON_MAPS = {
             "the bottom would cut through it, so the code takes his other route into the side (X-53's)",
     },
     # 2026-12-10: the Zylos scan (13 skills, five reaching into comm-bridge's scripts), whose Map failed
-    # with 12 problems. Josh redrew six arrows, one at a time: outputs/brain-scan/lessons/zylos/ (his file,
+    # with 12 problems. Josh redrew six arrows, one at a time: data/brain-scan-lessons/zylos/ (his file,
     # and a before/after screenshot pair for each). key.drawio is his file with one 3px slip leveled
     # (restart-claude -> c4-send.js ran 297.3 -> 294).
     "zylos": {},
     # 2026-12-11: CowAgent's 10 chat plugins, one pill each in two columns above the connected apps (arrow
     # P), plus a third connected app built out sideways. Josh sketched it on test map B
-    # (outputs/brain-scan/lessons/plugin-pills/); key.drawio is the code's Map he approved ("Everything
+    # (data/brain-scan-lessons/plugin-pills/); key.drawio is the code's Map he approved ("Everything
     # turned out perfect").
     "plugin-pills": {},
 }

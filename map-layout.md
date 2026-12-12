@@ -65,7 +65,7 @@ These rules are for both maps: brain-scan's Map, and the Map tab of this project
     down to the skill's mid height, straight into its facing side (1, 0.5). With `21`, this settles
     "a skill run by two workflows": the second workflow comes into the skill's side, with as few
     turns as stay clean.
-  - **Josh's finished map:** `outputs/brain-scan/lessons/website-builder/brain-scan_josh-edit_v9.drawio`
+  - **Josh's finished map:** `data/brain-scan-lessons/website-builder/brain-scan_josh-edit_v9.drawio`
     (2026-12-08), clean on every page. `asset-report.json` now hangs off analyze-assets' trunk
     (the writer). Both workflows read it, so each comes into its right end at the same point, from
     two lanes side by side. C-33 drops into frontend-design's top at (0.75, 0), the cleanest free
@@ -74,7 +74,7 @@ These rules are for both maps: brain-scan's Map, and the Map tab of this project
   - Two arrows from different pills may end at the same point and share the last stretch into it
     (Josh, 2026-12-08: X-53 and D-36 into frontend-design, G-47 and G-48 into `asset-report.json`;
     up to 600px since 2026-12-10).
-- **The Zylos lessons** (2026-12-10, `outputs/brain-scan/lessons/zylos/`: Josh's file and a
+- **The Zylos lessons** (2026-12-10, `data/brain-scan-lessons/zylos/`: Josh's file and a
   before/after screenshot pair per arrow; `map-examples/zylos/` holds his Map as `key.drawio` and the
   scan). Zylos has 13 skills, five of which run comm-bridge's scripts; its Map failed with 12 problems.
   Josh redrew six arrows:
@@ -104,7 +104,7 @@ These rules are for both maps: brain-scan's Map, and the Map tab of this project
     Josh: "Where you can do a straight line connection do it", but a straight line never overrides
     the rules in this file. If it would break one (an arrow type drawn differently from the key, a
     pill too close, a line through a pill), draw what the rules require instead.
-- **The plugin-pills lesson** (2026-12-11, `outputs/brain-scan/lessons/plugin-pills/`: Josh's file
+- **The plugin-pills lesson** (2026-12-11, `data/brain-scan-lessons/plugin-pills/`: Josh's file
   and screenshots). On test map B he copied CowAgent's 'chat plugins (10)' group pill ten times into
   two columns above the connected apps, each fed by a trunk from the top box, hung a script under one
   of them, and copied a connected app further out on its row. Josh: "Each plugin name then will go
@@ -284,7 +284,7 @@ corners as before, and the Key and Vitals Check stay under the Map.
 - **Tags:** a corner where a tag would have to slide into an arrow running down past the pill is
   skipped, and the tag takes the next free corner in the usual order (Josh approved it on another project's map:
   a review skill's "reads outside content" sits at its bottom right).
-- **Which tags get the corners** (Josh, 2026-12-10, `outputs/brain-scan/lessons/plugin-tag/`): the
+- **Which tags get the corners** (Josh, 2026-12-10, `data/brain-scan-lessons/plugin-tag/`): the
   red tags first, one per red word, the first at the top right as always; then the gray tags; then
   the gray plugin tag ("inbrowse plugin"). Four corners at most: the rest go on the pill's own page,
   along the top edge of the pill at its top, ending at its top right. Corners fill top right, top
