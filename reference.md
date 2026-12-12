@@ -165,20 +165,36 @@ mark them the same way.
 
 **Kind 2: an app's own plugins** (Josh, 2026-12-10, CowAgent's chat plugins). Code that plugs into the
 app itself, not into the AI: a `plugins/`, `extensions/` or `addons/` folder the app loads through a
-plugin manager, a register call or a manifest per plugin. They add no skills or agents for the AI, so
-they stay off the Map.
+plugin manager, a register call or a manifest per plugin. They add no skills or agents for the AI,
+but each one still gets its own brown pill on the Map and its own page, like a skill (Josh,
+2026-12-11; it replaced the one group pill of 2026-12-10).
 - **Read** each one's registration or manifest, README and config template, and only as much of its
-  code as it takes to answer three questions: what it listens to (every incoming message, a command, a
-  schedule, an event), what it can reach (outside services, files, installs, settings, keys), and who
-  can set it off (anyone who can message the app, an admin with a password, only the owner). Leave the
-  rest of the app's code alone.
-- **List** each as one `automatic_runs` entry: `what` is "Chat plugin: banwords" (or whatever kind of
+  code as it takes to answer four questions: what it listens to (every incoming message, a command, a
+  schedule, an event), what it can reach (outside services, files, installs, settings, keys), who
+  can set it off (anyone who can message the app, an admin with a password, only the owner), and which
+  of its own scripts and files it uses. Leave the rest of the app's code alone.
+- **List** each plugin as its own entry in `skills`, in the order the app lists them, with
+  `"kind": "app plugin"`, its name, `group` (the app's own word for one, "chat plugin"), `file` (its
+  main file), `"tags": ["runs unattended"]`, and a `description` that says whether it's on by default,
+  who can set it off and what it does ("On by default; admin only, with a password. Turns the other
+  chat plugins on and off, ..."). A plugin that's off by default says so here, not in a tag (Josh,
+  2026-12-11). Its `uses` work like a skill's: its other scripts (`tool`, orange), files it makes
+  (`asset`, purple), its settings and lists (`data file`), and outside services with their level,
+  each with the line in its main file where it's used. A use found in another of its files gives that
+  `file` too. A plugin that manages the others (turns them on and off, installs them) says so in its
+  description; draw no arrow for that (Josh, 2026-12-11).
+- **On the Map** (map-layout.md, Levels and placement, 2): the plugins sit in two columns above the
+  connected apps, each with its own red and gray tags and its tools and assets hanging off it. On the
+  Access tab, a plugin that reaches an outside service gets a column under the app's own word for them
+  ("CHAT PLUGINS").
+- **Also list** each as one `automatic_runs` entry: `what` is "Chat plugin: banwords" (or whatever kind of
   plugin the app calls it), `level` is the highest it can reach, `note` says what it listens to, what
   it does, who can set it off and whether it's on by default, and `file`/`line` point at its
   registration. Count them in the vitals' "Automatic runs" line.
 - **Places to install more from** (a list of plugin sources, an install command, a marketplace) go in
   `not_yours`. An install command anyone in a chat can run is a finding.
-- Kind 2 plugins get no plugin tag: the tag marks parts on the Map, and these have none.
+- Kind 2 plugins get no plugin tag: the tag names the plugin a part came from, and here the pill is
+  the plugin itself.
 
 ## 3. Gray tags
 
@@ -234,10 +250,12 @@ workflows, tools, assets, connected apps). For anything else name its page: "on 
       "description": "Drafts and sends order confirmation emails.",
       "tags": ["starts itself", "reads outside content"],
       "uses": [
-        {"label": "data/orders.csv", "type": "data file", "heading": "Step 1: Load orders", "line": 12},
+        {"label": "data/orders.csv", "type": "data file", "heading": "Step 1: Load orders", "line": 12,
+         "does": "The day's new orders"},
         {"label": "tools/send_email.py", "type": "tool", "heading": "Step 3: Send", "line": 30,
-         "tags": ["skips approval"]},
+         "does": "The script that sends each email", "tags": ["skips approval"]},
         {"label": "Gmail", "type": "outside service", "heading": "Step 3: Send", "line": 31,
+         "does": "Sends the confirmation to each customer",
          "level": "sends", "service": "Gmail (Google)", "tags": ["reads outside content"]}
       ]
     }
@@ -296,8 +314,9 @@ Field notes:
   then what its AI does in it. Everyday words, no file names, no jargon; at most about 60 words in
   all. It fills the entry file's page, and the Map's CLAUDE.md links there. Leave it out and there's
   no such page.
-- `kind`: `skill`, `command`, `agent` or `workflow`. Add `"user_can_start": true|false` to any skill
-  another skill, agent or workflow runs (section 2, Calls).
+- `kind`: `skill`, `command`, `agent`, `workflow` or `app plugin` (an app's own plugin, section 2,
+  Plugins, kind 2; it also takes `group`, the app's word for one: `"group": "chat plugin"`). Add
+  `"user_can_start": true|false` to any skill another skill, agent or workflow runs (section 2, Calls).
 - `plugin` (optional, on a skill, agent, command or connected app): the plugin it came from,
   `{"name": "inbrowse", "by": "Incord AI", "where": "plugins/inbrowse"}` (section 2, Plugins).
   Its `file` may then be a full path outside the project, in Claude Code's plugin store.
@@ -321,9 +340,20 @@ Field notes:
   not when it only reads it. On the Map a file hangs under the pill that writes it; anything else
   hangs under the first pill that uses it (Josh, 2026-12-08).
 - How the Map is drawn: `map-layout.md` (rules and arrow types) and `map-examples/arrows.drawio`
-  (the answer key). Only the entry file, connected apps, agents, workflows, skills, tools and assets go
-  on the Map; data files, references and folders are on each skill's page.
+  (the answer key). Only the entry file, connected apps, app plugins, agents, workflows, skills, tools
+  and assets go on the Map; data files, references and folders are on each skill's page.
 - `line` is 1-based, the first mention under `heading`. The script checks it exists.
+- `does` (on every used item; Josh, 2026-12-11): one short sentence, about 60 characters, saying what
+  the item does for this skill, agent or plugin, for someone who isn't technical: "The list of words to
+  block", "Saves the finished report as a file", "Checks a new skill for mistakes". Everyday words, no
+  file names or jargon. For an outside service, say what it's used for and don't repeat the service
+  ("Sends the weekly digest"). The page shows it in the row's text, in place of the heading:
+  "tool · Finds the blocked words in each message and reply · line 12". A scan without it shows the
+  heading, as before.
+- `file` (on a skill, agent, workflow, command or app plugin): its own file, which the pill on the Map
+  stands for, so it's never listed as one of its uses. Its page names it under the top pill ("Its
+  instructions: ..." or, for an app plugin, "Its code: ..."), and double-clicking that pill opens it
+  (Josh, 2026-12-11: godcmd.py and hello.py looked missing).
 - `undo.level`: `safe`, `partly` or `none`.
 - `data_map`: one box per skill per data row (never several names in one box). `kind` is `skill`,
   `agent` or `no skill` (work done in chat). Mark data kept in several places with `"dup": "..."`.

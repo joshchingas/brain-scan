@@ -104,11 +104,19 @@ These rules are for both maps: brain-scan's Map, and the Map tab of this project
     Josh: "Where you can do a straight line connection do it", but a straight line never overrides
     the rules in this file. If it would break one (an arrow type drawn differently from the key, a
     pill too close, a line through a pill), draw what the rules require instead.
+- **The plugin-pills lesson** (2026-12-11, `outputs/brain-scan/lessons/plugin-pills/`: Josh's file
+  and screenshots). On test map B he copied CowAgent's 'chat plugins (10)' group pill ten times into
+  two columns above the connected apps, each fed by a trunk from the top box, hung a script under one
+  of them, and copied a connected app further out on its row. Josh: "Each plugin name then will go
+  into each pill, and its scripts can live in the reference page", scripts orange and assets purple,
+  the plugins in their listed order, "off by default" said on the page rather than in a tag. His file
+  is a sketch: lines a few px off or loose are to be ignored; the look is the spec (Levels and
+  placement, 2, and arrow P).
 
 ## What goes on the Map
 
-Only these: the entry file (CLAUDE.md or AGENTS.md), connected apps, agents, workflows, skills,
-tools and assets.
+Only these: the entry file (CLAUDE.md or AGENTS.md), connected apps, an app's own plugins, agents,
+workflows, skills, tools and assets.
 
 Data files, references, folders and outside services are left off. They are still on each skill's own
 page, the Access tab and the Data map.
@@ -122,7 +130,20 @@ Connected apps (blue) sit above CLAUDE.md.
    agents first, then workflows, then skills that no agent or workflow runs. With no agents, skills
    are the first row (`01`, and Josh's screenshot of a skill beside an agent).
 2. **Connected apps**: one blue pill per app, side by side above CLAUDE.md, each with its own arrow B
-   (`02`).
+   (`02`). More apps keep building out sideways on the same row, alternating left and right (Josh,
+   2026-12-11, his capture6: a third app further out on the left). Neighbors keep 40px between their
+   pills, more when their corner tags would come within 8px of each other.
+   **An app's own plugins** (Josh, 2026-12-11, CowAgent's chat plugins, `plugin-pills` lesson): one
+   brown pill per plugin, in two columns above the connected apps, in the order the scan lists them:
+   the first half on the left, top to bottom, then the rest on the right (with an odd count the left
+   gets the extra one). A trunk rises from CLAUDE.md's top at each quarter (0.25 for the left column,
+   0.75 for the right), past the connected apps, and branches into each plugin's side facing it (arrow
+   P). Each plugin works like a skill: its own page, its own red and gray tags, and its tools (orange)
+   and assets (purple) hanging off its bottom-right point by arrow E. The lowest plugins sit 60px above
+   the connected apps' tags (or CLAUDE.md's top when there are none); rows keep 50px between one
+   plugin's tools and tags and the next one's tags. A plugin that manages the others (godcmd turns them
+   on and off) gets no arrows for it: its page says so. Arrows between plugins that run each other's
+   scripts aren't drawn yet: when a real project has one, Josh draws how it should look.
 3. **Under an agent or workflow**: the skills it runs, each straight below it (arrow C, `03`). A
    workflow is drawn like an agent: it always hangs straight off CLAUDE.md, never under an agent;
    the skills it runs sit under it, and its own tools and assets go on its trunk.
@@ -164,6 +185,7 @@ to a skill: a tool doesn't decide to use a skill; a skill runs the tool.
 | G | The same as F, when no L is clean: its way is blocked (by the pill's own parent and its tools, for example), or the item sits level with the pill | Leaves the skill's side facing its lane at 0.8 of its height (below where D comes in): the left side when the lane is to the left, the right side when it's to the right (`18` → `19`). Runs to a lane past the item's end facing the skill (20px past a right end; 40px past a left end, since the item's own trunk runs 20px out there), up or down to the item's row, then into that end. When another pill's arrow already uses that lane, the lane moves 20px further out (both workflows reading `asset-report.json`). When the stretch out of the side at 0.8 isn't clean, it leaves that side's corner instead, the top corner when the item is above (Zylos `03`). If nothing is clean, it goes under the whole Map (`14` → `15`). Josh approved it going up on another project's map. |
 | H | A skill (or anything) → a first-row pill it starts, such as a skill that starts its workflow | Straight across, side to side at mid height (`16` → `17`). If that isn't clean, a short U: out of its bottom, down 40px below both pills, across, up into the target's bottom at its least crowded free spot (`12` → `13`). Then under the whole Map. |
 | I | A second caller → a skill drawn under something else, such as a second workflow running a skill drawn under the first | Into the skill's side facing the caller (`20` → `21`, `26` → `27`): out of the caller's bottom free spot, down to the skill's mid height and straight in (one turn); or out of the caller's side, to a lane just past the skill's near end, down, and in. Fewest turns wins. Then under the whole Map. |
+| P | CLAUDE.md → one of the app's own plugins (Josh, 2026-12-11) | Leaves CLAUDE.md's top at the quarter on the plugin's side (0.25 left, 0.75 right), straight up the trunk past the connected apps, one turn into the middle of the plugin's side facing the trunk: the right side (1, 0.5) for the left column, the left side (0, 0.5) for the right. Every plugin on a side shares that trunk exactly. The plugins' near edges sit 160px out from the trunk, further when a plugin's tags or a left plugin's tools and assets need the room (20px clear), the same distance on both sides. |
 
 **Under the whole Map** (`14` → `15`, Josh: the fallback for any arrow that can't get across cleanly):
 out of the pill's bottom (center first), down to 40px below the lowest pill on the Map, across, then up:
@@ -221,14 +243,16 @@ spots can take an H or I arrow when free: center first, then the quarter nearer 
 ## Colors on the Map
 
 Agents `#FFF176`/`#F9A825`, workflows `#FF6666`/`#CC0000`, skills `#67C6C0`/`#4A9E9E`, connected apps
-`#66B2FF`/`#0066CC` (the Map only; other tabs keep their blue), tools `#FF7043`/`#E64A19` with white
+`#66B2FF`/`#0066CC` (the Map only; other tabs keep their blue), an app's own plugins `#BCAAA4`/`#6D4C41`
+(brown, so they can't pass for a skill, an app or an asset), tools `#FF7043`/`#E64A19` with white
 text, assets `#CE93D8`/`#7B1FA2`, CLAUDE.md `#F5E6C8`/`#8B7355`. Gray and red tags stay on pill
 corners as before, and the Key and Vitals Check stay under the Map.
 
 ## Keeping arrows right
 
 - `scripts/draw_map.py` draws every Map arrow through one function per type (`arrow_a` to `arrow_e`,
-  `arrow_f` for F and G, `arrow_d_any` for D when the key's shape isn't clean, `arrow_call` for H and I), choosing among
+  `arrow_f` for F and G, `arrow_d_any` for D when the key's shape isn't clean, `arrow_call` for H and I,
+  `arrow_p` for P), choosing among
   routes with `best_route` and checking each with `is_clean`, the same rules as the overlap check.
   Nothing else draws Map arrows. Each arrow's id carries its type (`map-E-12`). The pill-moving step
   is at the end of `layout_map`.
@@ -246,7 +270,8 @@ corners as before, and the Key and Vitals Check stay under the Map.
   compares every arrow's type, exit and entry points, corners and bend directions with
   `map-examples/arrows.drawio`, plus the spacing on Josh's page. It also redraws each of Josh's lesson
   maps (`map-examples/website-builder/`: his finished v9 as `key.drawio`, and `scan.json`;
-  `map-examples/zylos/`: his six Zylos fixes) and checks
+  `map-examples/zylos/`: his six Zylos fixes; `map-examples/plugin-pills/`: the plugin columns he
+  approved on 2026-12-11) and checks
   every arrow leaves, enters and bends the way he drew it; the exceptions, each with its reason, are
   in `LESSON_MAPS` in the test. **Run it after every change to the Map code.** Lesson folders and the
   screenshots stay out of the client download; the test skips a lesson that isn't there.

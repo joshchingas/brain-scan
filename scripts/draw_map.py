@@ -5,7 +5,7 @@ Usage:  python draw_map.py <project folder> [--out <folder>]
 --out writes everything to another folder (default: <project>/brain-scan), for example when scanning
 someone else's project without leaving files in it. scan.json is read from that same folder.
 
-Pages: Map, Access, Data map (if scan.json has one), then one reference page per skill and agent.
+Pages: Map, Access, Data map (if scan.json has one), then one reference page per skill, agent and app plugin.
 The format of scan.json is in ../reference.md. After writing the file, it checks its own layout, then
 runs check_drawio.py on the saved file, and stops with a list of problems if anything overlaps, an arrow
 runs through a box, or two lines from different boxes come closer than 7px. That holds for every arrow,
@@ -65,6 +65,9 @@ TYPES = {  # fill, stroke, font
     "connected app": ("#90CAF9", "#1565C0", INK),
     "workflow": ("#FF6666", "#CC0000", INK),
     "map app": ("#66B2FF", "#0066CC", INK),   # a connected app on the Map (Josh's blue)
+    # Josh, 2026-12-11: each of an app's own plugins (CowAgent's chat plugins) is its own pill above
+    # the connected apps, with its own page. Brown, so it can't pass for a skill, an app or an asset.
+    "app plugin": ("#BCAAA4", "#6D4C41", INK),
 }
 
 TAG_H, TAG_TOUCH, GAP = 14, 5, 8
@@ -295,11 +298,12 @@ def key_line(pg, x, y, red_words=("sends", "publishes", "spends money"), plugin_
 # Josh's layout, taught by hand on 2026-12-08. The rules are in ../map-layout.md and the answer key is
 # ../map-examples/arrows.drawio; test_map_arrows.py checks this code against it.
 #
-# Only CLAUDE.md, connected apps, agents, workflows, skills, tools and assets go on the Map. Agents,
-# workflows and the skills nothing else runs make the first row under CLAUDE.md (agents nearest, then
-# workflows, then skills, alternating left and right). Whatever a pill runs sits straight below it, and
-# its tools and assets hang off its bottom-right point. Every arrow is drawn by one function per arrow
-# type (arrow_a to arrow_e, arrow_f for F and G, arrow_d_any, and arrow_call for H and I). Each tries the answer key's shape
+# Only CLAUDE.md, connected apps, an app's own plugins, agents, workflows, skills, tools and assets go on
+# the Map. Agents, workflows and the skills nothing else runs make the first row under CLAUDE.md (agents
+# nearest, then workflows, then skills, alternating left and right). Whatever a pill runs sits straight
+# below it, and its tools and assets hang off its bottom-right point. The app's own plugins sit in two
+# columns above the connected apps. Every arrow is drawn by one function per arrow type (arrow_a to
+# arrow_e, arrow_f for F and G, arrow_d_any, arrow_call for H and I, arrow_p for P). Each tries the answer key's shape
 # first, then the straightest clean route; if none is clean, the pill it points to moves. An arrow that
 # still has no clean route is drawn the nearest way, listed for Josh, and fails the overlap check.
 
@@ -317,12 +321,17 @@ LINE_MIN = check_drawio.LINE_MIN   # Josh: under 7px (line to line, or line to b
 MOVE_TRIES = 25                    # spots a stuck arrow's pill may try, in all (keeps a hard map to seconds)
 TAG_ROOM = 14                      # corner tags stick out this far past a pill
 LEFT = 40
+# An app's own plugins (Josh, 2026-12-11, CowAgent): two columns above the connected apps. A trunk rises
+# from CLAUDE.md's top at each quarter and branches into the side of each plugin facing it.
+PLUG_BRANCH = 160                  # a trunk to the plugins' near edges (Josh's right column: about 160px)
+PLUG_ROW_GAP = 50                  # between one plugin row (with its tools, assets and tags) and the next
+PLUG_GAP = 60                      # the lowest plugin row to the connected apps' tags (or CLAUDE.md's top)
 S_ARROW = "edgeStyle=none;html=1;"                    # A, B, C, D, F: black, rounded corners
 S_ITEM_ARROW = "endArrow=classic;html=1;rounded=0;"   # E: square corners
 NODE_TYPES = ("skill", "agent", "command", "workflow")   # a use of one of these is a call
 ITEM_TYPES = ("tool", "asset")
 RED_LEVELS = ("sends", "publishes", "spends")
-ARROW_TYPES = ("A", "B", "C", "D", "E", "F", "G", "H", "I", "X")      # X: no clean route found
+ARROW_TYPES = ("A", "B", "C", "D", "E", "F", "G", "H", "I", "P", "X")   # X: no clean route found
 
 
 def item_w(label):
@@ -364,6 +373,23 @@ class MapBox:
 
     def at(self, fx, fy):
         return (self.x + self.w * fx, self.y + self.h * fy)
+
+
+def hang_of(tags, w):
+    """How far a pill's corner tags (box_tags order) stick out past its left and right edges. A tag
+    wider than half the pill slides past the arrow at the top or bottom center, so it can stick out well
+    past 14px. A guess on the safe side: corner_tags may place them closer in."""
+    left = right = TAG_ROOM
+    for (t, red), slot in zip(tags, ("tr", "tl", "bl", "br")):
+        if red and slot == "tr":
+            right = max(right, red_w(t) - 70)
+            continue
+        hang = max(TAG_ROOM, (red_w(t) if red else tag_w(t)) + GAP - (w / 4 if slot == "br" else w / 2))
+        if slot[1] == "r":
+            right = max(right, hang)
+        else:
+            left = max(left, hang)
+    return left, right
 
 
 def box_gap(a, b):
@@ -412,6 +438,16 @@ def arrow_b(root, app):
     fx = 0 if app.side == "L" else 1
     sx, sy = root.at(fx, 0.25)
     return map_arrow("B", root, app, (fx, 0.25), (0.5, 1), [(sx, sy), (app.cx, sy), app.at(0.5, 1)])
+
+
+def arrow_p(root, plug):
+    """P: CLAUDE.md -> one of the app's own plugins (Josh, 2026-12-11). Leaves CLAUDE.md's top at the
+    quarter on the plugin's side (0.25 left, 0.75 right), rises up a trunk past the connected apps, turns
+    into the middle of the plugin's side facing the trunk. Every plugin on a side shares that trunk."""
+    fx, nx = (0.25, 1) if plug.side == "L" else (0.75, 0)
+    sx, sy = root.at(fx, 0)
+    ex, ey = plug.at(nx, 0.5)
+    return map_arrow("P", root, plug, (fx, 0), (nx, 0.5), [(sx, sy), (sx, ey), (ex, ey)])
 
 
 def arrow_c(parent, child, boxes=(), drawn=()):
@@ -807,8 +843,9 @@ def arrow_call(src, tgt, first_row, boxes, drawn):
 
 
 def map_tree(scan):
-    """Who sits under whom. Returns (entries, names, calls, parent, roots, kids)."""
-    entries = {s["name"]: s for s in scan["skills"]}
+    """Who sits under whom. Returns (entries, names, calls, parent, roots, kids). An app's own plugins
+    are left out: they sit in their own columns above the connected apps (layout_map)."""
+    entries = {s["name"]: s for s in scan["skills"] if s["kind"] != "app plugin"}
     names = list(entries)
     rank = {"agent": 0, "workflow": 1, "skill": 2, "command": 2}
     calls = {n: list(dict.fromkeys(u["label"] for u in entries[n]["uses"]
@@ -840,6 +877,8 @@ def map_tree(scan):
 def layout_map(scan, root_label):
     """Place every pill and work out every arrow, in layout coordinates."""
     entries, names, calls, parent, roots, kids = map_tree(scan)
+    plug_names = [s["name"] for s in scan["skills"] if s["kind"] == "app plugin"]
+    every = dict(entries, **{s["name"]: s for s in scan["skills"] if s["kind"] == "app plugin"})
     order = []
 
     def walk(n):
@@ -851,10 +890,10 @@ def layout_map(scan, root_label):
 
     # Tools and assets: each is drawn once. A file hangs under the pill that writes it; anything else
     # under the first pill (in drawing order) that uses it (Josh, 2026-12-08: a pill's trunk shows
-    # what it owns)
+    # what it owns). The app's own plugins come after every skill.
     owner, users_of, info, writer = {}, {}, {}, {}
-    for n in order:
-        for u in entries[n]["uses"]:
+    for n in order + plug_names:
+        for u in every[n]["uses"]:
             if u["type"] not in ITEM_TYPES or u.get("hide_on_map"):
                 continue
             lb = u["label"]
@@ -868,26 +907,14 @@ def layout_map(scan, root_label):
             i["tags"] += [t for t in u.get("tags", []) if t not in i["tags"]]
     owner.update(writer)
     own = {n: sorted((lb for lb in owner if owner[lb] == n), key=lambda lb: info[lb]["type"] != "tool")
-           for n in names}
+           for n in names + plug_names}
 
     def direct(n):
         return n in parent and bool(entries[n].get("user_can_start"))
 
     def tag_hang(n):
-        """How far n's tags stick out past its left and right edges. A tag wider than half the pill
-        slides past the arrow at the top or bottom center, so it can stick out well past 14px."""
-        e, w = entries[n], big_w(n)
-        left = right = TAG_ROOM
-        for (t, red), slot in zip(entry_tags(e), ("tr", "tl", "bl", "br")):
-            if red and slot == "tr":
-                right = max(right, red_w(t) - 70)
-                continue
-            hang = max(TAG_ROOM, (red_w(t) if red else tag_w(t)) + GAP - (w / 4 if slot == "br" else w / 2))
-            if slot[1] == "r":
-                right = max(right, hang)
-            else:
-                left = max(left, hang)
-        return left, right
+        """How far n's tags stick out past its left and right edges (hang_of)."""
+        return hang_of(entry_tags(every[n]), big_w(n))
 
     # How far each column reaches left and right of its pill's center
     child_off = {}
@@ -966,23 +993,74 @@ def layout_map(scan, root_label):
         edge[side] = b.cx - left if side == "L" else b.cx + right
         first_row.append(b)
 
-    # Connected apps: one pill each above CLAUDE.md, the first over the column next to it
-    apps, app_edge = [], {"L": None, "R": None}
+    # Connected apps: one pill each above CLAUDE.md, the first over the column next to it, the next ones
+    # further out on the same row (Josh, 2026-12-11: "building horizontally"). Neighbors keep APP_STEP
+    # between their pills, more when their corner tags would come within 8px of each other.
+    apps, app_edge, app_hang = [], {"L": None, "R": None}, {"L": 0, "R": 0}
     inner = {s: next((b for b in first_row if b.side == s), None) for s in "LR"}
     for k, a in enumerate(scan.get("connected_apps", [])):
         side = "LR"[k % 2]
         b = MapBox(a["name"], "map app", big_w(a["name"]), PILL_H)
         b.side = side
         b.tags = box_tags(a.get("tags", []), {a.get("level")} & set(RED_LEVELS), a.get("plugin"))
+        hang_l, hang_r = hang_of(b.tags, b.w)
         if app_edge[side] is None:
             cx = inner[side].cx if inner[side] else (
                 -SIDE_GAP - b.w / 2 if side == "L" else ROOT_W + SIDE_GAP + b.w / 2)
         else:
-            cx = app_edge[side] - APP_STEP - b.w / 2 if side == "L" else app_edge[side] + APP_STEP + b.w / 2
+            step = max(APP_STEP, app_hang[side] + (hang_r if side == "L" else hang_l) + GAP)
+            cx = app_edge[side] - step - b.w / 2 if side == "L" else app_edge[side] + step + b.w / 2
         b.x, b.y = cx - b.w / 2, -APP_GAP - PILL_H
         app_edge[side] = b.x if side == "L" else b.x + b.w
+        app_hang[side] = hang_l if side == "L" else hang_r
         apps.append(b)
     placed += apps
+
+    # An app's own plugins (Josh, 2026-12-11, CowAgent's chat plugins): one brown pill each, in two
+    # columns above the connected apps, in the order scan.json lists them: the first half on the left,
+    # top to bottom, then the rest on the right. A trunk rises from CLAUDE.md's top at the quarter on its
+    # side; each plugin's near edge sits PLUG_BRANCH out from it (further when its tags or a left
+    # plugin's tools and assets need the room). Each one's tools and assets hang off it like a skill's.
+    plugs = []
+    if plug_names:
+        half = (len(plug_names) + 1) // 2
+        trunk = {"L": root.x + root.w * 0.25, "R": root.x + root.w * 0.75}
+        for k, n in enumerate(plug_names):
+            e = every[n]
+            b = MapBox(n, "app plugin", big_w(n), PILL_H, e)
+            b.side = "L" if k < half else "R"
+            b.tags = entry_tags(e)
+            for lb in own[n]:
+                it = MapBox(lb, info[lb]["type"], item_w(lb), ITEM_H)
+                it.host, it.tags = b, box_tags(info[lb]["tags"], ())
+                b.items.append(it)
+            plugs.append(b)
+
+        def reach(b):
+            """How far b's tags (and, on the left, its tools and assets) reach past its edge facing the trunk."""
+            hang_l, hang_r = tag_hang(b.label)
+            if b.side == "R":
+                return hang_l
+            items = max([b.w * 0.75 + ITEM_IN + it.w + TAG_ROOM - b.w for it in b.items], default=0)
+            return max(hang_r, items)
+        branch = max([PLUG_BRANCH] + [reach(b) + ARROW_CLEAR for b in plugs])
+
+        def below(b):
+            """From b's bottom edge to the lowest point of its tools, assets and tags."""
+            if not b.items:
+                return TAG_ROOM
+            return ITEM_TOP + ITEM_STEP * (len(b.items) - 1) + ITEM_H + TAG_ROOM
+        floor = min([a.y for a in apps] + [root.y]) - TAG_ROOM - PLUG_GAP
+        for side in "LR":
+            low = floor
+            for b in reversed([b for b in plugs if b.side == side]):
+                b.y = low - below(b) - PILL_H
+                b.x = trunk["L"] - branch - b.w if side == "L" else trunk["R"] + branch
+                lay_items(b)
+                low = b.y - TAG_ROOM - PLUG_ROW_GAP
+        for b in plugs:
+            placed.extend([b] + b.items)
+            boxes[b.label] = b
 
     def lane_for(b):
         xs, p = [b.x], b.parent
@@ -992,12 +1070,13 @@ def layout_map(scan, root_label):
             p = p.parent
         return min(xs) - (LANE_OUT if b.side == "L" else LANE_IN)
 
-    pills = [boxes[n] for n in order]
+    pills = [boxes[n] for n in order] + plugs
     items = {it.label: it for b in pills for it in b.items}
 
     def route():
-        # The fixed shapes first (A, B, C, E), then the ones that look for a clean way around them
-        arrows = [arrow_b(root, a) for a in apps] + [arrow_a(root, b) for b in first_row]
+        # The fixed shapes first (A, B, P, C, E), then the ones that look for a clean way around them
+        arrows = ([arrow_b(root, a) for a in apps] + [arrow_p(root, p) for p in plugs]
+                  + [arrow_a(root, b) for b in first_row])
         for b in pills:
             for c in b.children:
                 arrows.append(arrow_c(b, c, placed, arrows))
@@ -1014,8 +1093,9 @@ def layout_map(scan, root_label):
             for c in calls[n]:
                 if parent.get(c) != n:
                     arrows.append(arrow_call(boxes[n], boxes[c], c not in parent, placed, arrows))
-        # Keep the drawing order (and so the arrow ids) as before: B, A, C, D, E, then the rest
-        rank = {"B": 0, "A": 1, "C": 2, "D": 3, "E": 4}
+        # Keep the drawing order (and so the arrow ids) as before: B, A, C, D, E, then the rest. P comes
+        # right after B, so a map without plugins keeps every id it had.
+        rank = {"B": 0, "P": 0.5, "A": 1, "C": 2, "D": 3, "E": 4}
         arrows.sort(key=lambda a: rank.get(a["type"], 5))
         return arrows
 
@@ -1204,8 +1284,9 @@ def draw_access_page(mx, scan, pages):
         x += tag_w(t) + 10
 
     # Who reaches what
-    skills = [s for s in scan["skills"] if s["kind"] != "agent"]  # skills, commands and the entry file
+    skills = [s for s in scan["skills"] if s["kind"] not in ("agent", "app plugin")]  # skills, commands, workflows
     agents = [s for s in scan["skills"] if s["kind"] == "agent"]
+    plugs = [s for s in scan["skills"] if s["kind"] == "app plugin"]
     services, cell = [], {}
     outside = set()
     for s in scan["skills"]:
@@ -1230,6 +1311,9 @@ def draw_access_page(mx, scan, pages):
 
     groups = [("SKILLS", [s for s in skills if any(k[1] == s["name"] for k in cell)]),
               ("AGENTS", [s for s in agents if any(k[1] == s["name"] for k in cell)])]
+    if plugs:   # the app's own plugins, under the app's own word for them ("CHAT PLUGINS")
+        groups.append((f"{plugs[0].get('group') or 'app plugin'}s".upper(),
+                       [s for s in plugs if any(k[1] == s["name"] for k in cell)]))
     if apps:
         groups.append(("ANY CHAT (no skill)", [{"name": "__chat__", "kind": "chat"}]))
     groups = [(g, m) for g, m in groups if m]
@@ -1333,7 +1417,8 @@ def draw_access_page(mx, scan, pages):
     if not rows:
         y = none_row("None found.", y) - 6
     y += 10
-    quiet = [s["name"] for s in scan["skills"] if not any(u["type"] == "outside service" for u in s["uses"])]
+    quiet = [s["name"] for s in scan["skills"]   # the app's own plugins are listed under automatic runs instead
+             if s["kind"] != "app plugin" and not any(u["type"] == "outside service" for u in s["uses"])]
     if quiet:
         pg.text("No outside services: " + esc(", ".join(quiet)) + ".", 40, y, 1100, 30)
         y += 40
@@ -1387,16 +1472,41 @@ def draw_entry_page(mx, scan, pid, project, drawio_path):
     return pg
 
 
+def line_link(project, ufile, line, text, drawio_path):
+    """The Draw.io extension's link to a line of a file: double-click the shape to open it there. The
+    extension stores the path relative to the .drawio file itself (as if it were a folder). A plugin's
+    file in Claude Code's plugin store can sit on another drive: then the full path."""
+    try:
+        rel = os.path.relpath(project / ufile, start=drawio_path).replace("\\", "/")
+    except ValueError:
+        rel = str((project / ufile).resolve()).replace("\\", "/")
+    return {"hedietLinkedDataV1_path": rel,
+            "hedietLinkedDataV1_start_line_x-num": str(line - 1),
+            "hedietLinkedDataV1_start_col_x-num": "0",
+            "hedietLinkedDataV1_end_line_x-num": str(line - 1),
+            "hedietLinkedDataV1_end_col_x-num": str(len(text))}
+
+
 def draw_reference_page(mx, scan, s, pid, pages, project, drawio_path, left_over=()):
     """left_over: the tags that found no corner on the Map (corner_tags)."""
     pg = Page(mx, pid, s["name"])
     pg.back_button("map")
-    kind = {"agent": "agent", "workflow": "workflow", "entry": "entry point"}.get(s["kind"], "skill")
+    kind = {"agent": "agent", "workflow": "workflow", "entry": "entry point", "app plugin": "app plugin"}.get(s["kind"], "skill")
     style = pill_style(kind, 14)
     if kind == "entry point":
         style = style.replace("rounded=1;", "rounded=0;")
-    head = pg.add(esc(s["name"]), style, 40, 80, 240, 50, kind="pill", attrs={"source_file": s["file"]})
-    desc = {"agent": "Agent. ", "workflow": "Workflow. ", "entry": "Entry file. "}.get(s["kind"], "") + s.get("description", "")
+    texts = {s["file"]: (project / s["file"]).read_text(encoding="utf-8", errors="replace").splitlines()}
+    first = texts[s["file"]][0] if texts[s["file"]] else ""
+    head = pg.add(esc(s["name"]), style, 40, 80, 240, 50, kind="pill",
+                  attrs={"source_file": s["file"], **line_link(project, s["file"], 1, first, drawio_path)})
+    # Josh, 2026-12-11: the pill is its own file (a skill's instructions, a plugin's code), so say which
+    # file that is, right under it
+    own = "Its code" if s["kind"] == "app plugin" else "Its instructions"
+    pg.add(f"{own}: {esc(s['file'])} · double-click the pill to open it",
+           text_style(11, MUTED).replace("whiteSpace=wrap", "whiteSpace=nowrap"), 40, 136, 900, 20, kind="text")
+    # An app's own plugin is named with the app's own word for it ("Chat plugin. ")
+    group = (s.get("group") or "app plugin").capitalize() + ". " if s["kind"] == "app plugin" else ""
+    desc = {"agent": "Agent. ", "workflow": "Workflow. ", "entry": "Entry file. "}.get(s["kind"], group) + s.get("description", "")
     pg.text(esc(desc), 300, 80, 640, 50, size=12)
     # Josh, 2026-12-10: the plugin tag, and any tag that found no corner on the Map, sit along the top
     # pill's top edge, ending where a top-right corner tag ends. The skill's other tags stay on the Map.
@@ -1410,56 +1520,50 @@ def draw_reference_page(mx, scan, s, pid, pages, project, drawio_path, left_over
 
     levels = {u["level"] for u in s["uses"] if u["type"] == "outside service" and u.get("level")}
     used_tags = [t for t in GRAY_TAGS if any(t in u.get("tags", []) for u in s["uses"]) or t in left_over]
-    y = 150
+    y = 176
     width = 1000
     if levels or used_tags or plug:
-        pg.text("Key", 40, 145, 40, 24, size=12, color=INK, bold=True)
+        pg.text("Key", 40, 171, 40, 24, size=12, color=INK, bold=True)
         x = 90
         for words, lv in (("Sends, publishes or spends", ("sends", "publishes", "spends")),
                           ("Changes things", ("changes",)), ("Only looks", ("looks",)), ("By hand", ("byhand",))):
             if not levels & set(lv):
                 continue
             pg.add("", f"ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor={DOT[lv[0]]};strokeColor={DOT[lv[0]]};",
-                   x, 151, 12, 12, kind="dot")
-            pg.text(words, x + 18, 145, words_w(words, 5.9), 24, size=12, color=INK)
+                   x, 177, 12, 12, kind="dot")
+            pg.text(words, x + 18, 171, words_w(words, 5.9), 24, size=12, color=INK)
             x += 18 + words_w(words, 5.9) + 20
         if used_tags:
-            pg.text("Gray tags: can be risky", x + 6, 145, 160, 24, size=12, color=INK)
+            pg.text("Gray tags: can be risky", x + 6, 171, 160, 24, size=12, color=INK)
             x += 170
             for t in used_tags:
-                pg.gray_tag(t, x, 150, None)
+                pg.gray_tag(t, x, 176, None)
                 x += tag_w(t) + 10
         if plug:
             label = "Plugin tag: where it came from"
-            pg.text(label, x + 6, 145, words_w(label, 5.9), 24, size=12, color=INK)
+            pg.text(label, x + 6, 171, words_w(label, 5.9), 24, size=12, color=INK)
             x += 6 + words_w(label, 5.9) + 4
-            pg.gray_tag(plug, x, 150, None)
+            pg.gray_tag(plug, x, 176, None)
             x += tag_w(plug) + 10
         width = max(width, x + 40)
-        y = 186
+        y = 212
     pg.add("<b>What it uses, in the order the file mentions it</b> · double-click a row to open its line",
            text_style(12, INK), 40, y, 900, 30, kind="text")
     y += 40
 
-    src_lines = (project / s["file"]).read_text(encoding="utf-8", errors="replace").splitlines()
     for n, u in enumerate(s["uses"], 1):
+        # A row points into the skill's own file, unless it names another (a plugin's second script)
+        ufile = u.get("file") or s["file"]
+        if ufile not in texts:
+            texts[ufile] = (project / ufile).read_text(encoding="utf-8", errors="replace").splitlines()
+        src_lines = texts[ufile]
         line = int(u["line"])
         if not 1 <= line <= len(src_lines):
-            raise SystemExit(f"{s['name']}: '{u['label']}' points at line {line}, but {s['file']} has {len(src_lines)} lines.")
+            raise SystemExit(f"{s['name']}: '{u['label']}' points at line {line}, but {ufile} has {len(src_lines)} lines.")
         pg.text(f"{n}.", 40, y, 30, 30, size=12, color=INK, bold=True, align="right")
         ukind = u["type"] if u["type"] in TYPES else "folder"
         is_link = u["type"] in NODE_TYPES and u["label"] in pages
-        # The Draw.io extension stores the path relative to the .drawio file itself (as if it were a folder).
-        # A plugin's file in Claude Code's plugin store can sit on another drive: then the full path.
-        try:
-            rel = os.path.relpath(project / s["file"], start=drawio_path).replace("\\", "/")
-        except ValueError:
-            rel = str((project / s["file"]).resolve()).replace("\\", "/")
-        attrs = {"hedietLinkedDataV1_path": rel,
-                 "hedietLinkedDataV1_start_line_x-num": str(line - 1),
-                 "hedietLinkedDataV1_start_col_x-num": "0",
-                 "hedietLinkedDataV1_end_line_x-num": str(line - 1),
-                 "hedietLinkedDataV1_end_col_x-num": str(len(src_lines[line - 1]))}
+        attrs = line_link(project, ufile, line, src_lines[line - 1], drawio_path)
         rid = pg.add(esc(short(u["label"], 58)), pill_style(ukind, 11, bold=False, link=is_link), 80, y, 320, 30,
                      kind="pill", link=f"data:page/id,{pages[u['label']]}" if is_link else None, attrs=attrs)
         if u["type"] == "outside service" and u.get("level"):
@@ -1470,7 +1574,12 @@ def draw_reference_page(mx, scan, s, pid, pages, project, drawio_path, left_over
         if kind == "outside service" and "service" in u:
             # Josh, 2026-12-10: say what the service is ("unknown" when the code doesn't say)
             kind = f"outside service: {u['service'] or 'unknown'}"
-        cap = f"{kind} · {u.get('heading') or 'Intro'} · line {line}"
+        # Josh, 2026-12-11: say what the item does there, in plain words ("does"), not the heading it
+        # sits under. A scan without "does" still shows the heading.
+        middle = u.get("does") or u.get("heading") or "Intro"
+        cap = f"{kind} · {middle} · line {line}"
+        if ufile != s["file"]:   # a row in another file says which
+            cap = f"{kind} · {middle} · {ufile}, line {line}"
         # Josh, 2026-12-10: a row's caption never wraps. It stays on one line and the page widens to fit.
         cap_w = len(cap) * 5.6 + 20
         cid = pg.add(esc(cap), text_style(color=MUTED).replace("whiteSpace=wrap", "whiteSpace=nowrap"),
@@ -1545,8 +1654,10 @@ def validate(scan, project):
             errs.append(f"{name}: 'plugin' must be {{\"name\": ..., \"by\": ..., \"where\": ...}} with a name")
 
     for s in scan.get("skills", []):
-        if s.get("kind") not in ("skill", "command", "agent", "workflow"):
-            errs.append(f"{s['name']}: kind must be skill, command, agent or workflow")
+        if s.get("kind") not in ("skill", "command", "agent", "workflow", "app plugin"):
+            errs.append(f"{s['name']}: kind must be skill, command, agent, workflow or app plugin"
+                        + (" (Josh, 2026-12-11: the 'plugins' group pill is now one 'app plugin' entry per plugin)"
+                           if s.get("kind") == "plugins" else ""))
         check_plugin(s["name"], s)
         path = (project / s["file"]).resolve()
         if not path.exists():
@@ -1565,6 +1676,8 @@ def validate(scan, project):
             for t in u.get("tags", []):
                 if t not in GRAY_TAGS:
                     errs.append(f"{s['name']}: unknown tag '{t}' on '{u['label']}'")
+            if "does" in u and not (isinstance(u["does"], str) and u["does"].strip()):
+                errs.append(f"{s['name']}: 'does' on '{u['label']}' must be a short sentence")
             if "writes" in u and not isinstance(u["writes"], bool):
                 errs.append(f"{s['name']}: 'writes' on '{u['label']}' must be true or false")
     names = {s["name"] for s in scan.get("skills", [])}

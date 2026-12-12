@@ -113,6 +113,11 @@ LESSON_MAPS = {
     # and a before/after screenshot pair for each). key.drawio is his file with one 3px slip leveled
     # (restart-claude -> c4-send.js ran 297.3 -> 294).
     "zylos": {},
+    # 2026-12-11: CowAgent's 10 chat plugins, one pill each in two columns above the connected apps (arrow
+    # P), plus a third connected app built out sideways. Josh sketched it on test map B
+    # (outputs/brain-scan/lessons/plugin-pills/); key.drawio is the code's Map he approved ("Everything
+    # turned out perfect").
+    "plugin-pills": {},
 }
 
 

@@ -9,12 +9,13 @@ argument-hint: "[project folder]"
 Scans one AI project folder and shows what its AI can reach. It makes two files in a `brain-scan/`
 folder inside the project:
 
-- **`brain-scan.drawio`**: a map. Tabs: **Map** (CLAUDE.md with its connected apps above it, then its
-  agents, workflows and skills, each with the skills it runs below it and its tools and assets on its
-  bottom-right corner, drawn by the rules in `map-layout.md`), **Access**
+- **`brain-scan.drawio`**: a map. Tabs: **Map** (CLAUDE.md with its connected apps above it, the app's
+  own plugins above those if it has any, then its agents, workflows and skills, each with the skills it
+  runs below it and its tools and assets on its bottom-right corner, drawn by the rules in
+  `map-layout.md`), **Access**
   (which outside services each one can touch, colored by risk), **Data map** (where the data lives), a
   **CLAUDE.md page** saying what the project does in the simplest terms (click CLAUDE.md on the Map),
-  and one **page per skill or agent** listing what it uses, with line numbers.
+  and one **page per skill, agent or app plugin** listing what it uses, with line numbers.
 - **`findings.html`**: the problems found, worst first, each with why it matters, where it is and how
   to fix it.
 
@@ -70,11 +71,13 @@ Read `OUT/settings.json`. If it doesn't exist:
 ### 4. Scan
 Work through the checks in reference.md section 2, in this order:
 1. Skills, agents, commands and workflows: read each file top to bottom and list what it uses, with
-   the heading and line number of each first mention (confirm line numbers with `grep -n`). Note which
+   the heading and line number of each first mention (confirm line numbers with `grep -n`) and, in
+   plain words for someone who isn't technical, what each one does there (`does`). Note which
    ones run which, and for each skill something else runs, whether the user can also start it
    (`user_can_start`, reference.md section 2). Read every plugin the project brings
    or switches on, in any format (reference.md section 2, Plugins): a plugin that adds AI parts gets
-   each part listed with its `plugin`; an app's own plugin is listed as an automatic run.
+   each part listed with its `plugin`; an app's own plugin gets its own entry (its scripts, files and
+   services, like a skill) and is listed as an automatic run.
 2. The scripts those skills run: read them to set each outside service's level from what the code does.
 3. Connected apps, what skips approval, automatic runs.
 4. Outside content, keys and passwords, undo safety, skills that start themselves, skills that aren't

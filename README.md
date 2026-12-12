@@ -55,12 +55,15 @@ Two files, in a `brain-scan` folder inside your project:
 
 - **A map** (`brain-scan.drawio`) with these tabs:
   - **Map:** CLAUDE.md, the apps it connects to, and every agent, workflow and skill, with the
-    scripts and files each one runs or makes. Ends with a **Vitals check**:
+    scripts and files each one runs or makes. If the project is an AI app with plugins of its own
+    (a chat bot's add-ons, for example), each plugin gets its own pill too. Ends with a **Vitals check**:
     undo safety, keys and passwords, what skips approval, and what runs on its own.
   - **Access:** each outside service (email, sheets, websites, paid APIs) and which skill can touch it.
   - **Data map:** where your data lives, what's stored there, and what reaches it.
   - **CLAUDE.md:** what your project does, in the simplest terms. Click CLAUDE.md on the Map.
-  - **One page per skill or agent:** everything it uses, in order, with the line number in its file.
+  - **One page per skill, agent or plugin:** everything it uses, in order, what each one does there
+    in plain words, and the line number in its file. Double-click any row, or the pill at the top,
+    to open the file at that line.
 - **A report** (`findings.html`): each problem with why it matters, where it is, and how to fix it.
 
 ### See it on an example project
@@ -98,6 +101,8 @@ undo safety.
   - **not yours:** someone else wrote it
 - **A plugin tag** ("inbrowse plugin") shows that a skill, agent or app came from a plugin your
   project brings or switches on. Its parts install, switch off and update together.
+- **Brown pills** are an app's own plugins, in two columns above the connected apps. Each one has its
+  own tags and its own page, like a skill.
 
 ## What you need
 
