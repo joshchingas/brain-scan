@@ -5,13 +5,52 @@ Usage:  python write_report.py <project folder> [--out <folder>]
 The report lists the problems the scan found, worst first, each with why it matters, where it is
 (file and line) and how to fix it. The format of scan.json is in ../reference.md.
 """
+import base64
 import html
 import json
+import re
+import urllib.parse
+import zlib
 from pathlib import Path
 from string import Template
 
 ORDER = {"high": 0, "medium": 1, "low": 2}
 WORD = {"high": "High", "medium": "Medium", "low": "Low"}
+MAX_LINK = 1_500_000   # browsers take links up to about 2 MB; past this, open the file by hand
+SAFE = "-_.!~*'()"     # what JavaScript's encodeURIComponent leaves alone
+
+
+def drawio_link(drawio):
+    """A link that opens the map in draw.io in the browser, the map itself carried inside it (Josh,
+    2026-12-14: the desktop app can't show a .drawio, so give a link). Each page is packed the way
+    draw.io's own files pack it (URI-encode, raw deflate, base64), and the whole file goes after '#R'.
+    A browser never sends the part after '#', so nothing is uploaded. None if the map is missing or the
+    link would be too long."""
+    if not drawio.exists():
+        return None
+
+    def pack(m):
+        c = zlib.compressobj(9, zlib.DEFLATED, -15)
+        raw = c.compress(urllib.parse.quote(m.group(2), safe=SAFE).encode("ascii")) + c.flush()
+        return m.group(1) + base64.b64encode(raw).decode("ascii") + m.group(3)
+
+    xml = re.sub(r"(<diagram\b[^>]*>)(.*?)(</diagram>)", pack, drawio.read_text(encoding="utf-8"), flags=re.S)
+    link = ("https://app.diagrams.net/?title=" + urllib.parse.quote(drawio.name)
+            + "#R" + urllib.parse.quote(xml, safe=SAFE))
+    return link if len(link) <= MAX_LINK else None
+
+
+def open_map_block(link):
+    if not link:
+        return ('<p class="note">To see the map, open <code>brain-scan/brain-scan.drawio</code> '
+                '(<a href="#open-map">how</a>).</p>')
+    return ('<p class="open-map"><a class="btn" href="' + html.escape(link) + '" target="_blank" rel="noopener">'
+            '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" '
+            'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/>'
+            '<path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>'
+            'Open the map in draw.io<span class="sr"> (opens in a new tab)</span></a>'
+            '<span class="note">Opens in your browser. The map travels inside the link, so nothing is uploaded.'
+            '</span></p>')
 
 
 def where_item(w):
@@ -39,6 +78,9 @@ def main():
     ap = argparse.ArgumentParser(description="Write findings.html from scan.json.")
     ap.add_argument("project")
     ap.add_argument("--out", help="folder holding scan.json, where the report goes (default: <project>/brain-scan)")
+    # Josh, 2026-12-14: the desktop app's chat shows paths as plain text, and the map button didn't open
+    # from it, so the scan opens the report in the real browser, where the button works.
+    ap.add_argument("--open", action="store_true", help="open the report in the default browser when done")
     args = ap.parse_args()
     project = Path(args.project).resolve()
     out_dir = Path(args.out).resolve() if args.out else project / "brain-scan"
@@ -58,6 +100,7 @@ def main():
         '  <p>No problems found. Keep the map handy and run brain-scan again after you add a skill, an agent or a connection.</p>'
 
     count = {s: sum(f["severity"] == s for f in findings) for s in ORDER}
+    link = drawio_link(out_dir / "brain-scan.drawio")   # draw_map.py runs first and saves the map here
     template = Template((Path(__file__).resolve().parent.parent / "templates" / "findings.html").read_text(encoding="utf-8"))
     page = template.substitute(
         project=html.escape(scan["project"]["name"]),
@@ -65,10 +108,18 @@ def main():
         folder=html.escape(scan["project"].get("path", str(project))),
         n_high=count["high"], n_medium=count["medium"], n_low=count["low"],
         n_skills=len(scan.get("skills", [])), n_apps=len(scan.get("connected_apps", [])),
-        vitals=vitals, findings=cards)
+        vitals=vitals, findings=cards, open_map=open_map_block(link))
     out = out_dir / "findings.html"
     out.write_text(page, encoding="utf-8")
-    print(f"wrote {out} ({len(findings)} findings: {count['high']} high, {count['medium']} medium, {count['low']} low)")
+    print(f"wrote {out} ({len(findings)} findings: {count['high']} high, {count['medium']} medium, {count['low']} low; "
+          + ("'Open the map in draw.io' button added)" if link else "no map link: map missing or too big)"))
+    if args.open:
+        import webbrowser
+        try:
+            opened = webbrowser.open(out.resolve().as_uri())
+        except Exception:
+            opened = False
+        print("opened the report in the browser" if opened else "couldn't open a browser here: open the report by hand")
 
 
 if __name__ == "__main__":

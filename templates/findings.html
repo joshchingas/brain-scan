@@ -50,12 +50,22 @@
   .fix { background: var(--page); border-radius: 8px; padding: 10px 14px; margin: 0; }
 
   .note { color: var(--muted); font-size: 15px; }
+  .open-map { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 20px 0 0; }
+  .open-map .note { font-size: 14px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px;
+         background: var(--ink); color: #fff; border-radius: 8px; font-weight: 600; text-decoration: none;
+         cursor: pointer; transition: background-color .2s; }
+  .btn:hover { background: #334155; }
+  .btn:focus-visible { outline: 3px solid #2563EB; outline-offset: 2px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
   footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
 
   @media print {
     body { background: #fff; }
     main { padding: 0; max-width: none; }
     .stat, .vitals, .finding { border-color: #CBD5E1; }
+    .open-map { display: none; }
   }
 </style>
 </head>
@@ -64,6 +74,7 @@
   <header>
     <h1>Brain scan: $project</h1>
     <p class="meta">Scanned $scanned · <code>$folder</code></p>
+    $open_map
   </header>
 
   <section class="glance" aria-label="At a glance">
@@ -82,11 +93,12 @@ $vitals
   <h2>Findings, worst first</h2>
 $findings
 
-  <h2>Open the map</h2>
+  <h2 id="open-map">Open the map</h2>
   <p>The map is <code>brain-scan/brain-scan.drawio</code>, next to this report. It shows every skill and agent,
      what each one can reach, and where your data lives. Open it with any of these, all free:</p>
   <ul>
-    <li><b>Any web browser:</b> go to app.diagrams.net and choose <i>Open Existing Diagram</i>. No account needed.</li>
+    <li><b>Any web browser:</b> use the <i>Open the map in draw.io</i> button at the top of this report, or go to
+        app.diagrams.net and choose <i>Open Existing Diagram</i>. No account needed.</li>
     <li><b>The draw.io desktop app</b> for Windows, Mac or Linux.</li>
     <li><b>VS Code</b> with the Draw.io Integration extension. With its Code Link setting on, double-clicking a row
         on a skill's page opens the file at that line.</li>

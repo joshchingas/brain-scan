@@ -6,7 +6,8 @@
 
 **Free and open source (MIT). [Install it](#install) in a minute.**
 
-brain-scan is a skill for AI coding assistants such as Claude Code. Point it at a project folder and
+brain-scan is a skill for Claude Code, Cowork in the Claude desktop app, and other AI assistants that
+can work in your folders. Point it at a project folder and
 it maps every skill, agent and connection in it, colors each one by how much damage it could do, and
 writes a short report of what to fix, worst first.
 
@@ -43,7 +44,8 @@ of your project start themselves, spend money, send things or change things.
 - **Cost:** every paid API and AI model call is marked red, so you can see what spends money each
   time it runs, and what's spending it while nobody's watching.
 
-It's built for people using Claude Code in VS Code, working in project folders.
+It's built for people working in project folders, in Claude Code or in Cowork in the Claude desktop
+app.
 
 You make the call. brain-scan shows you what it found and why it flagged it, and you decide what
 matters for your project. When something looks off, the report points to the exact line in question.
@@ -65,6 +67,8 @@ Two files, in a `brain-scan` folder inside your project:
     in plain words, and the line number in its file. Double-click any row, or the pill at the top,
     to open the file at that line.
 - **A report** (`findings.html`): each problem with why it matters, where it is, and how to fix it.
+  Its **Open the map in draw.io** button opens the map in your browser. The map travels inside the
+  link, so nothing is uploaded.
 
 ### See it on an example project
 
@@ -106,9 +110,11 @@ undo safety.
 
 ## What you need
 
-- An AI coding assistant that can read the files on your computer, such as **Claude Code**. It won't
-  work in a chat window on a website, because that can't see your folders.
-- **Python 3** (free from python.org). brain-scan tells you if it's missing.
+- An AI assistant that can read the files on your computer: **Claude Code**, or **Cowork in the
+  Claude desktop app** (Mac or Windows). It won't work in a plain chat, or in Cowork on the web, a
+  phone or an iPad, because those can't see the folders on your computer.
+- **Python 3** for Claude Code (free from python.org). brain-scan tells you if it's missing. Cowork
+  already has it.
 - Something to open the map, all free:
   - app.diagrams.net in any browser, no account needed
   - the draw.io desktop app
@@ -117,10 +123,12 @@ undo safety.
 
 ## Install
 
-brain-scan is free. Pick one:
+brain-scan is free. Get `brain-scan_v2.zip` from the
+[Releases page](https://github.com/joshchingas/brain-scan/releases). The same zip works in both places.
 
-- **Download:** get `brain-scan_v2.zip` from the [Releases page](https://github.com/joshchingas/brain-scan/releases),
-  unzip it, and copy the whole `brain-scan` folder into `.claude/skills/`.
+**Claude Code.** Pick one:
+
+- **Download:** unzip it and copy the whole `brain-scan` folder into `.claude/skills/`.
 - **Clone:** from your project folder, run
   `git clone https://github.com/joshchingas/brain-scan.git .claude/skills/brain-scan`.
   Run `git pull` in that folder later to update.
@@ -128,9 +136,18 @@ brain-scan is free. Pick one:
 Put it in `.claude/skills/` inside a project to use it there only, or in your home folder's
 `.claude/skills/` to use it in every project.
 
+**Claude desktop app (Cowork).** Upload the zip as you downloaded it, without unzipping it: click
+**Plugins** in the sidebar, then **Add**, then **Upload plugin**, and pick the zip. (Older versions of
+the app: Customize > Skills, **+**, **Upload a skill**.) Skills need code execution: in Settings >
+Capabilities, turn on **Code execution and file creation** if it's off.
+
 ## Run it
 
-Type `/brain-scan`, or just ask: *"scan my AI setup"* or *"what can my AI access?"*
+In Claude Code, type `/brain-scan`, or just ask: *"scan my AI setup"* or *"what can my AI access?"*
+
+In the desktop app, start a new task, click **Add folder** under the message box and pick your
+project folder, then ask the same thing. The map and report are saved in a `brain-scan` folder
+inside the folder you picked.
 
 - To scan a different folder: `/brain-scan C:\path\to\project`
 - To keep the results out of the project, ask for them somewhere else. brain-scan then saves them

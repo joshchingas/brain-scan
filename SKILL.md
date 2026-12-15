@@ -1,6 +1,6 @@
 ---
 name: brain-scan
-description: Use when someone asks to scan or audit an AI project, check what their AI can access, map their AI setup, find risky AI permissions, or runs /brain-scan. Maps every skill, agent and connection in one project folder and writes a plain-English findings report.
+description: Use when someone asks to scan or audit an AI project, map their AI setup, see what their AI can access or find risky AI permissions, or runs /brain-scan. Draws a map and a plain-English report.
 argument-hint: "[project folder]"
 ---
 
@@ -37,7 +37,11 @@ Rules and the `scan.json` format are in [reference.md](reference.md). The drawin
   folder, apps connected to their Claude account), even when it's on the same computer. One exception:
   a plugin the project itself switches on (`enabledPlugins` in its `.claude/settings.json`). Read that
   one plugin's folder in Claude Code's plugin store, and nothing else there (reference.md section 2,
-  Plugins).
+  Plugins). If you can't reach that store, name the plugin and say its files couldn't be read.
+- **The AI setup only.** Map what makes up the AI's setup: the entry file, skills, agents, commands,
+  workflows, plugins, settings, connected apps, hooks and automatic runs, the files they use and the
+  scripts they run. The rest of the project's code is the product the setup builds (an app, a
+  website): don't read it or base findings on it, even where it looks risky.
 - **When the evidence points two ways, use the riskier level it supports** and flag it as "check this".
   Never rate higher than any evidence supports.
 
@@ -90,12 +94,17 @@ signs in reference.md section 1 instead of reading every line.
 Write `OUT/scan.json` in the format in reference.md section 6, including the project overview (what
 the project does, in the simplest terms), the vitals lines (section 5), the findings (section 4), the
 data map, and a `service` name on every outside service. Check every finding has a file and line.
+Write each file path relative to `PROJECT`, with forward slashes and the file name's exact capital
+letters: on Linux `Skill.md` and `skill.md` are different files.
 
 ### 6. Draw the map and write the report
+Use whichever command worked in step 2 (`python` or `python3`):
 ```
 python "<skill dir>/scripts/draw_map.py" "PROJECT" --out "OUT"
-python "<skill dir>/scripts/write_report.py" "PROJECT" --out "OUT"
+python "<skill dir>/scripts/write_report.py" "PROJECT" --out "OUT" --open
 ```
+`--open` opens the report in the user's browser when it's written, so they can click its
+"Open the map in draw.io" button. Leave it off only if the user asked not to open anything.
 `draw_map.py` checks its own layout, then runs `scripts/check_drawio.py` on the saved map: no line may
 run through a pill (including the two it joins, past where it starts and ends), and no two lines from
 different pills, or a line and a pill, may come closer than 7px. **A map that fails isn't done: never
@@ -114,16 +123,24 @@ Keep it short:
 ```
 Brain scan done: <project>
 - <n> high, <n> medium, <n> low findings. Worst: <title of the top finding>.
-- Map: OUT/brain-scan.drawio (open at app.diagrams.net, the draw.io app, or VS Code)
+- Report: OUT/findings.html (opens in any browser). Its "Open the map in draw.io" button shows the map.
+- Map: OUT/brain-scan.drawio (also opens in the draw.io app, or VS Code with the Draw.io Integration
+  extension)
   <only if the overlap check failed: "The map isn't finished: <n> arrows run through pills or sit on
   top of each other (<their ids>)." Never call a map done that failed the check.>
-- Report: OUT/findings.html (opens in any browser)
 ```
+Write both paths in full, so the user can click or copy them. Say the report is open in their browser,
+or, if `write_report.py` said it couldn't open one, ask them to open it. A chat window (the desktop
+app) can't show a `.drawio` itself: the report's button is the way in. Don't paste the button's link
+into the chat: it carries the whole map and is far too long.
 Each scan replaces the last one, so running it again after fixes shows what's changed.
 
 ## Notes
-- Works in any tool that can read the project's files and run Python, such as Claude Code. It can't
-  work in a chat window that can't see the user's folders.
+- Works in any tool that can read the project's files and run Python: Claude Code, or Cowork in the
+  Claude desktop app with the project folder picked. In Cowork, write the results into the picked
+  folder so the user can open them. It can't work in a plain chat, or in Cowork on the web, a phone
+  or an iPad: those can't see the folders on the user's computer. If you can't see the project's
+  files, say so and point the user to Claude Code or Cowork in the desktop app.
 - On a project with no skills or agents, still map the entry file, connected apps, permissions and keys:
   those are often the riskiest parts.
 - A `brain-scan/` folder inside a git project will show as new files. Suggest adding `brain-scan/` to

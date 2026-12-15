@@ -46,6 +46,12 @@ Skip `brain-scan/`, `.git/` (but see git hooks below), `node_modules/`, virtual 
 output, backup copies of the project, and packages with their own `.claude/` folder that this project
 doesn't use.
 
+Scan only the AI setup, not the product it builds (Josh, 2026-12-10, confirmed 2026-12-14). A script
+is part of the setup when a skill, agent, command, workflow, hook or automatic run runs it: read it.
+The rest of the code (a web app the user starts by hand, the site or app the setup generates) is the
+product: don't read it and don't base findings on it. Example: in a website builder, the generation
+pipeline the build skill runs is in; the separate `web/` app nobody's skill starts is out.
+
 ### Skills and agents
 - The entry file (`CLAUDE.md` or `AGENTS.md`) is where the AI starts, so it's the root of the Map:
   its agents, workflows and the skills nothing else runs hang straight off it, and only arrows are
