@@ -70,6 +70,10 @@ Two files, in a `brain-scan` folder inside your project:
   Its **Open the map in draw.io** button opens the map in your browser. The map travels inside the
   link, so nothing is uploaded.
 
+When a scan finishes in VS Code, the map opens right there, and double-clicking a pill or row opens
+the file at that line. In the desktop app, the report opens in your browser instead. A browser can't
+open your files, so to jump from the map to the exact line, open the map in VS Code.
+
 ### See it on an example project
 
 These are real brain-scan results for a made-up online shop with a few skills, an agent, a nightly

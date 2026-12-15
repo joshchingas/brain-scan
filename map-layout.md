@@ -112,6 +112,12 @@ These rules are for both maps: brain-scan's Map, and the Map tab of this project
   the plugins in their listed order, "off by default" said on the page rather than in a tag. His file
   is a sketch: lines a few px off or loose are to be ignored; the look is the spec (Levels and
   placement, 2, and arrow P).
+- **A good example to refer to** (2026-12-14, `data/brain-scan-lessons/claude-setup/`: his screenshot,
+  the map and its scan). julirsch/Claude-setup drawn as if every optional add-on were installed: five
+  connected apps along the top with plugin and red tags, an agent with two tools, an index skill
+  (toolkit) with five guides under it, two more index skills, and 'not yours' corners. Josh: "It is
+  great! Save it as a good example of a map to refer to." Nothing new was taught; it shows the rules
+  working together on a mid-sized setup. `map-examples/claude-setup/` keeps it from changing.
 
 ## What goes on the Map
 
@@ -271,7 +277,8 @@ corners as before, and the Key and Vitals Check stay under the Map.
   `map-examples/arrows.drawio`, plus the spacing on Josh's page. It also redraws each of Josh's lesson
   maps (`map-examples/website-builder/`: his finished v9 as `key.drawio`, and `scan.json`;
   `map-examples/zylos/`: his six Zylos fixes; `map-examples/plugin-pills/`: the plugin columns he
-  approved on 2026-12-11) and checks
+  approved on 2026-12-11; `map-examples/claude-setup/`: the Map he approved on 2026-12-14 as a good
+  example to refer to) and checks
   every arrow leaves, enters and bends the way he drew it; the exceptions, each with its reason, are
   in `LESSON_MAPS` in the test. **Run it after every change to the Map code.** Lesson folders and the
   screenshots stay out of the client download; the test skips a lesson that isn't there.

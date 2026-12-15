@@ -118,6 +118,12 @@ LESSON_MAPS = {
     # (data/brain-scan-lessons/plugin-pills/); key.drawio is the code's Map he approved ("Everything
     # turned out perfect").
     "plugin-pills": {},
+    # 2026-12-14: julirsch/Claude-setup drawn as if every optional add-on were installed: an agent, an
+    # index skill with five guides under it, two more index skills, five connected apps with plugin tags
+    # and 'not yours' corners. key.drawio is the code's Map Josh approved ("It is great! Save it as a good
+    # example of a map to refer to"); his screenshot is in data/brain-scan-lessons/claude-setup/. Two pills
+    # are named blender (the connected app and the skill), so 17 of its 18 arrows are checked by name.
+    "claude-setup": {},
 }
 
 

@@ -49,8 +49,35 @@ def open_map_block(link):
             'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/>'
             '<path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>'
             'Open the map in draw.io<span class="sr"> (opens in a new tab)</span></a>'
-            '<span class="note">Opens in your browser. The map travels inside the link, so nothing is uploaded.'
+            '<span class="note">Opens in your browser. The map travels inside the link, so nothing is uploaded. '
+            'In the browser, double-clicking can\'t open your files. Open the map in VS Code for that.'
             '</span></p>')
+
+
+def open_results(report, drawio):
+    """Open the results where the user can use them (Josh, 2026-12-14). In VS Code the map opens there:
+    with the Draw.io Integration extension, double-clicking a pill or row opens its file at that line,
+    which a browser can't do. Anywhere else (the desktop app) the report opens in the browser, and its
+    button shows the map. Returns what happened, in words."""
+    import os
+    import shutil
+    import subprocess
+    import webbrowser
+    in_vscode = (os.environ.get("TERM_PROGRAM") == "vscode" or "VSCODE_PID" in os.environ
+                 or os.environ.get("CLAUDE_CODE_ENTRYPOINT") == "claude-vscode")
+    code = shutil.which("code")
+    if in_vscode and code and drawio.exists():
+        try:
+            subprocess.run([code, "-r", str(drawio)], check=True, capture_output=True, timeout=60)
+            return "opened the map in VS Code: double-click a pill or row to open its file at that line"
+        except Exception:
+            pass   # fall back to the browser
+    try:
+        if webbrowser.open(report.resolve().as_uri()):
+            return "opened the report in the browser"
+    except Exception:
+        pass
+    return "couldn't open anything here: open the report by hand"
 
 
 def where_item(w):
@@ -78,9 +105,10 @@ def main():
     ap = argparse.ArgumentParser(description="Write findings.html from scan.json.")
     ap.add_argument("project")
     ap.add_argument("--out", help="folder holding scan.json, where the report goes (default: <project>/brain-scan)")
-    # Josh, 2026-12-14: the desktop app's chat shows paths as plain text, and the map button didn't open
-    # from it, so the scan opens the report in the real browser, where the button works.
-    ap.add_argument("--open", action="store_true", help="open the report in the default browser when done")
+    # Josh, 2026-12-14: the desktop app's chat shows paths as plain text, so the scan opens the results
+    # itself: the map in VS Code when it runs there, otherwise the report in the browser.
+    ap.add_argument("--open", action="store_true",
+                    help="open the results when done: the map in VS Code, or else the report in the browser")
     args = ap.parse_args()
     project = Path(args.project).resolve()
     out_dir = Path(args.out).resolve() if args.out else project / "brain-scan"
@@ -114,12 +142,7 @@ def main():
     print(f"wrote {out} ({len(findings)} findings: {count['high']} high, {count['medium']} medium, {count['low']} low; "
           + ("'Open the map in draw.io' button added)" if link else "no map link: map missing or too big)"))
     if args.open:
-        import webbrowser
-        try:
-            opened = webbrowser.open(out.resolve().as_uri())
-        except Exception:
-            opened = False
-        print("opened the report in the browser" if opened else "couldn't open a browser here: open the report by hand")
+        print(open_results(out, out_dir / "brain-scan.drawio"))
 
 
 if __name__ == "__main__":

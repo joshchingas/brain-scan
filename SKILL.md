@@ -103,8 +103,11 @@ Use whichever command worked in step 2 (`python` or `python3`):
 python "<skill dir>/scripts/draw_map.py" "PROJECT" --out "OUT"
 python "<skill dir>/scripts/write_report.py" "PROJECT" --out "OUT" --open
 ```
-`--open` opens the report in the user's browser when it's written, so they can click its
-"Open the map in draw.io" button. Leave it off only if the user asked not to open anything.
+`--open` opens the results where the user can use them. In VS Code it opens the map there, where
+double-clicking a pill or row opens its file at that line. Anywhere else, such as the desktop app, it
+opens the report in the browser, and its "Open the map in draw.io" button shows the map (a browser
+can't open the user's files, so there the captions' line numbers are the guide). Leave `--open` off
+only if the user asked not to open anything.
 `draw_map.py` checks its own layout, then runs `scripts/check_drawio.py` on the saved map: no line may
 run through a pill (including the two it joins, past where it starts and ends), and no two lines from
 different pills, or a line and a pill, may come closer than 7px. **A map that fails isn't done: never
@@ -129,8 +132,10 @@ Brain scan done: <project>
   <only if the overlap check failed: "The map isn't finished: <n> arrows run through pills or sit on
   top of each other (<their ids>)." Never call a map done that failed the check.>
 ```
-Write both paths in full, so the user can click or copy them. Say the report is open in their browser,
-or, if `write_report.py` said it couldn't open one, ask them to open it. A chat window (the desktop
+Write both paths in full, so the user can click or copy them. Say what `write_report.py` opened: the
+map in VS Code, or the report in the browser. If it was the browser, add that to jump from the map to
+the exact line in a file, they can open the map in VS Code with the Draw.io Integration extension. If
+it couldn't open anything, ask them to open the report. A chat window (the desktop
 app) can't show a `.drawio` itself: the report's button is the way in. Don't paste the button's link
 into the chat: it carries the whole map and is far too long.
 Each scan replaces the last one, so running it again after fixes shows what's changed.
